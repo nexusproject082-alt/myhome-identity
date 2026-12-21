@@ -61,8 +61,8 @@ p { margin: 0; font-size: 28px; line-height: 1.45; color: #4A4A4A; }
 .ig { width: 260px; height: 260px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
 
 html,body{margin:0;height:100%;background:#2B2B2A;overflow:hidden}
-.stage{position:fixed;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center}
-.frame{width:1920px;height:1080px;flex:none;transform-origin:center;position:relative}
+.stage{position:fixed;inset:0 0 56px 0;overflow:hidden}
+.frame{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center}
 .slide{position:absolute;inset:0;display:none}.slide.on{display:block}
 .slide>section{width:1920px;height:1080px}
 .bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:20px;color:#EDEDEA;font:15px Inter,Arial,sans-serif}
@@ -576,7 +576,7 @@ html,body{margin:0;height:100%;background:#2B2B2A;overflow:hidden}
 <script>
 const list=[...document.querySelectorAll('.slide')];const frame=document.getElementById('frame');
 let i=Math.max(0,Math.min(list.length-1,(parseInt(location.hash.slice(1))||1)-1));
-function fit(){const s=Math.min(innerWidth/1920,(innerHeight-56)/1080);frame.style.transform='scale('+s+')';}
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-56)/1080);frame.style.transform='translate(-50%,-50%) scale('+s+')';}
 function show(n){i=Math.max(0,Math.min(list.length-1,n));list.forEach((el,k)=>el.classList.toggle('on',k===i));document.getElementById('nav-count').textContent=(i+1)+' / '+list.length;history.replaceState(null,'','#'+(i+1));}
 document.getElementById('nav-prev').onclick=()=>show(i-1);document.getElementById('nav-next').onclick=()=>show(i+1);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}});
