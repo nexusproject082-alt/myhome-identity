@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Home — New brand identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<style>
+section { padding: 128px; box-sizing: border-box; background: #FAFAF8; color: #1A1A1A; font-family: 'Inter', Arial, sans-serif; display: flex; flex-direction: column; gap: 48px; }
+section.dark { background: #1A1A1A; color: #F2F1EE; }
+h1 { margin: 0; font-size: 120px; line-height: 1.02; font-weight: 500; letter-spacing: -3px; }
+h2 { margin: 0; font-size: 64px; line-height: 1.08; font-weight: 500; letter-spacing: -1.5px; }
+h3 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; }
+p { margin: 0; font-size: 28px; line-height: 1.45; color: #4A4A4A; }
+.dark p { color: #C9C7C2; }
+.small { font-size: 24px; color: #5A5A5A; }
+.dark .small { color: #A9A7A2; }
+.row { display: flex; gap: 48px; }
+.grow { flex: 1; }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.cols4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.panel { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.swatches { display: flex; flex-direction: column; gap: 20px; }
+.swatch { display: flex; align-items: center; gap: 24px; }
+.chip { width: 88px; height: 88px; flex: none; }
+.swatch p { font-size: 26px; color: #1A1A1A; }
+.app { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.app .small { margin-top: 4px; }
+.num { font-size: 24px; color: #6A6A6A; }
+.dir-row { display: flex; gap: 48px; height: 500px; }
+.logo-panel { flex: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 40px; }
+.side { width: 480px; display: flex; flex-direction: column; justify-content: space-between; }
+.sw { display: flex; align-items: center; gap: 20px; }
+.sw .c { width: 64px; height: 64px; flex: none; box-sizing: border-box; }
+.side .sw p { font-size: 24px; color: inherit; }
+.idea { max-width: 1500px; color: inherit; }
+.mini { display: flex; flex-direction: column; gap: 12px; }
+.mini .panel { height: 150px; flex-direction: row; gap: 14px; }
+.mini h3 { font-size: 28px; }
+.mini p { font-size: 24px; }
+.uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; flex: 1; }
+.use { display: flex; flex-direction: column; gap: 16px; }
+.use .panel { flex: 1; }
+.use .small { color: inherit; }
+.card-m { width: 340px; height: 200px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.card-m .tiny { font-size: 24px; }
+.bag { width: 190px; height: 260px; box-sizing: border-box; border-top: 16px solid; display: flex; align-items: center; justify-content: center; }
+.sign { width: 360px; height: 120px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.ig { width: 260px; height: 260px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+
+html,body{margin:0;height:100%;background:#2B2B2A;overflow:hidden}
+.stage{position:fixed;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center}
+.frame{width:1920px;height:1080px;flex:none;transform-origin:center;position:relative}
+.slide{position:absolute;inset:0;display:none}.slide.on{display:block}
+.slide>section{width:1920px;height:1080px}
+.bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:20px;color:#EDEDEA;font:15px Inter,Arial,sans-serif}
+.bar button{background:none;border:1px solid #6A6A66;color:#EDEDEA;padding:8px 16px;font:inherit;cursor:pointer}
+.bar a{color:#EDEDEA;position:absolute;left:24px}
+.bar button:focus-visible,.bar a:focus-visible{outline:2px solid #EDEDEA;outline-offset:2px}
+</style></head><body>
+<div class="stage"><div class="frame" id="frame">
+<div class="slide" data-id="cover"><section id="cover" class="dark" style="justify-content: space-between">
+<p class="small">My Home shpk · Tirana · December 2026</p>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<h1 style="max-width: 1400px">A new identity for My Home</h1>
+<p style="max-width: 1100px">Twelve directions for the logo, colours and type. We ask you to choose two or three to refine before we design the website.</p>
+</div>
+<p class="small">Draft for discussion</p>
+
+</section>
+</div>
+<div class="slide" data-id="today"><section id="today">
+<h2>My Home today</h2>
+<div class="cols3" style="margin-top: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 96px; line-height: 1; color: #1A1A1A; letter-spacing: -3px">1993</p><p>Founded in Tirana as a furniture maker and retailer.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 96px; line-height: 1; color: #1A1A1A; letter-spacing: -3px">1,150 m²</p><p>New Outdoor Living showroom, opening in Tirana.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 96px; line-height: 1; color: #1A1A1A; letter-spacing: -3px">Europe</p><p>Furniture and outdoor products from European makers.</p></div>
+</div>
+<div style="margin-top: auto; border-top: 1px solid #D9D7D2; padding-top: 40px">
+<p style="max-width: 1500px">The brand still looks like 2018: the website has no catalogue, and the logo reads “My Home Arredime”. Our clients and the architects who buy for them expect the polish of the European brands we sell.</p>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="brief"><section id="brief">
+<h2>What the new identity must say</h2>
+<div class="cols4" style="margin-top: 24px">
+<div style="display: flex; flex-direction: column; gap: 20px; border-top: 2px solid #1A1A1A; padding-top: 28px"><h3>European</h3><p>We bring Europe’s best makers to Albania.</p></div>
+<div style="display: flex; flex-direction: column; gap: 20px; border-top: 2px solid #1A1A1A; padding-top: 28px"><h3>Quiet</h3><p>Confidence without decoration. The products speak.</p></div>
+<div style="display: flex; flex-direction: column; gap: 20px; border-top: 2px solid #1A1A1A; padding-top: 28px"><h3>Architectural</h3><p>Precise enough for the architects who order from us.</p></div>
+<div style="display: flex; flex-direction: column; gap: 20px; border-top: 2px solid #1A1A1A; padding-top: 28px"><h3>Warm</h3><p>A home, not a gallery. Rooms people want to live in.</p></div>
+</div>
+<p style="margin-top: auto" class="small">Audience: high-end clients in Albania, and the architects, hotels and developers who buy for them.</p>
+
+</section>
+</div>
+<div class="slide" data-id="learn"><section id="learn">
+<h2>What we take from Vitra</h2>
+<div class="cols2" style="margin-top: 16px; row-gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h3>One typeface</h3><p>Vitra sets everything in its own Futura. One voice, used with discipline.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><h3>Almost no colour</h3><p>Black, greys and white, with one accent used in one place at a time.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><h3>Photos of real rooms</h3><p>Products shown in use, in natural light, at full width.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><h3>A place for professionals</h3><p>A dedicated area for architects and designers, as Nexus will have.</p></div>
+</div>
+<p class="small" style="margin-top: auto">Reference: vitra.com, viewed 21 December 2026. We borrow principles, not its look.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d1-logo"><section id="d1-logo" style="background: #FFFFFF">
+<h2 style="font-family: 'Instrument Sans', Arial, sans-serif">Direction 1: Gallery</h2>
+<div class="row" style="height: 460px; gap: 32px">
+<div class="panel grow" style="background: #F4F3F1"><p style="font-family: 'Instrument Sans', Arial, sans-serif; font-size: 150px; font-weight: 600; letter-spacing: -6px; color: #1C1C1C; line-height: 1">myhome<span style="display: inline-block; width: 34px; height: 34px; background: #1F4E6B; margin-left: 8px"></span></p></div>
+<div class="panel" style="width: 460px; background: #1C1C1C"><p style="font-family: 'Instrument Sans', Arial, sans-serif; font-size: 72px; font-weight: 600; letter-spacing: -3px; color: #FFFFFF; line-height: 1">myhome<span style="display: inline-block; width: 16px; height: 16px; background: #FFFFFF; margin-left: 4px"></span></p></div>
+</div>
+<p style="max-width: 1400px">One word in lower case, like Vitra’s calm wordmark. The small square is a floor tile and a room seen from above: the showroom plan.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d1-system"><section id="d1-system" style="background: #FFFFFF">
+<h2 style="font-family: 'Instrument Sans', Arial, sans-serif">Gallery: colour, type and use</h2>
+<div class="row" style="gap: 64px; flex: 1">
+<div style="width: 520px; display: flex; flex-direction: column; gap: 40px">
+<div class="swatches">
+<div class="swatch"><span class="chip" style="background: #1C1C1C"></span><p>Graphite #1C1C1C</p></div>
+<div class="swatch"><span class="chip" style="background: #FFFFFF; border: 1px solid #D6D3CE; box-sizing: border-box"></span><p>White #FFFFFF</p></div>
+<div class="swatch"><span class="chip" style="background: #E9E7E3"></span><p>Stone #E9E7E3</p></div>
+<div class="swatch"><span class="chip" style="background: #1F4E6B"></span><p>Adriatic blue #1F4E6B</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="font-family: 'Instrument Sans', Arial, sans-serif; font-size: 96px; line-height: 1; color: #1C1C1C; letter-spacing: -3px">Aa</p><p class="small">Instrument Sans, one family for everything</p></div>
+</div>
+<div class="grow" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div class="app"><div class="panel" style="height: 270px; background: #F4F3F1"><div style="width: 400px; height: 230px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(28,28,28,0.12); display: flex; flex-direction: column; justify-content: space-between; padding: 28px; box-sizing: border-box"><p style="font-family: 'Instrument Sans', Arial, sans-serif; font-size: 36px; font-weight: 600; letter-spacing: -1.5px; color: #1C1C1C">myhome<span style="display: inline-block; width: 9px; height: 9px; background: #1F4E6B; margin-left: 2px"></span></p><p style="font-size: 24px; color: #4A4A4A">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #E9E7E3"><div style="width: 170px; height: 220px; background: #1C1C1C; border-top: 14px solid #E9E7E3; display: flex; align-items: center; justify-content: center"><p style="font-family: 'Instrument Sans', Arial, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -1px; color: #FFFFFF">myhome</p></div></div><p class="small">Shopping bag</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #BFC6CA"><div style="width: 560px; height: 110px; background: #FFFFFF; display: flex; align-items: center; padding-left: 36px; box-sizing: border-box"><p style="font-family: 'Instrument Sans', Arial, sans-serif; font-size: 56px; font-weight: 600; letter-spacing: -2px; color: #1C1C1C">myhome<span style="display: inline-block; width: 13px; height: 13px; background: #1F4E6B; margin-left: 3px"></span></p></div></div><p class="small">Showroom sign</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #F4F3F1"><div style="width: 230px; height: 230px; background: #1F4E6B; display: flex; align-items: center; justify-content: center"><span style="display: inline-block; width: 56px; height: 56px; background: #FFFFFF"></span></div></div><p class="small">Instagram profile</p></div>
+</div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d2-logo"><section id="d2-logo" style="background: #F7F7F5; color: #1E2B25">
+<h2 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 400">Direction 2: Atelier</h2>
+<div class="row" style="height: 460px; gap: 32px">
+<div class="panel grow" style="background: #FFFFFF; gap: 20px"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 130px; letter-spacing: 3px; color: #1E2B25; line-height: 1">My Home</p><p style="font-family: 'Figtree', Arial, sans-serif; font-size: 24px; letter-spacing: 8px; color: #1E2B25">TIRANA · SINCE 1993</p></div>
+<div class="panel" style="width: 460px; background: #1E2B25"><div style="width: 230px; height: 230px; border: 2px solid #B8925A; display: flex; align-items: center; justify-content: center"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 110px; color: #B8925A; line-height: 1">MH</p></div></div>
+</div>
+<p style="max-width: 1400px; color: #4C5550">A classic high-contrast serif that keeps the company’s 1993 heritage. The MH monogram works on labels, bags and the showroom door.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d2-system"><section id="d2-system" style="background: #F7F7F5; color: #1E2B25">
+<h2 style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 400">Atelier: colour, type and use</h2>
+<div class="row" style="gap: 64px; flex: 1">
+<div style="width: 520px; display: flex; flex-direction: column; gap: 40px">
+<div class="swatches">
+<div class="swatch"><span class="chip" style="background: #1E2B25"></span><p>Forest #1E2B25</p></div>
+<div class="swatch"><span class="chip" style="background: #F7F7F5; border: 1px solid #CDD0CA; box-sizing: border-box"></span><p>Linen #F7F7F5</p></div>
+<div class="swatch"><span class="chip" style="background: #DDE0DA"></span><p>Sage grey #DDE0DA</p></div>
+<div class="swatch"><span class="chip" style="background: #B8925A"></span><p>Brass #B8925A</p></div>
+</div>
+<div style="display: flex; gap: 40px; align-items: baseline"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 96px; line-height: 1; color: #1E2B25">Aa</p><p style="font-family: 'Figtree', Arial, sans-serif; font-size: 72px; line-height: 1; color: #1E2B25">Aa</p></div>
+<p class="small">Bodoni Moda for the logo and headlines, Figtree for text</p>
+</div>
+<div class="grow" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div class="app"><div class="panel" style="height: 270px; background: #DDE0DA"><div style="width: 400px; height: 230px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(30,43,37,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 44px; color: #1E2B25; line-height: 1">My Home</p><p style="font-size: 24px; color: #4C5550">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #F7F7F5; border: 1px solid #DDE0DA; box-sizing: border-box"><div style="width: 170px; height: 220px; background: #1E2B25; border-top: 14px solid #B8925A; display: flex; align-items: center; justify-content: center"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 56px; color: #B8925A; line-height: 1">MH</p></div></div><p class="small">Shopping bag</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #9AA39D"><div style="width: 560px; height: 120px; background: #1E2B25; display: flex; align-items: center; justify-content: center"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 60px; letter-spacing: 2px; color: #F7F7F5; line-height: 1">My Home</p></div></div><p class="small">Showroom sign</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #DDE0DA"><div style="width: 230px; height: 230px; background: #1E2B25; display: flex; align-items: center; justify-content: center"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 84px; color: #B8925A; line-height: 1">MH</p></div></div><p class="small">Instagram profile</p></div>
+</div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d3-logo"><section id="d3-logo" style="background: #FFFFFF; color: #123F4D">
+<h2 style="font-family: 'Archivo', Arial, sans-serif; font-stretch: 112%">Direction 3: Pergola</h2>
+<div class="row" style="height: 460px; gap: 32px">
+<div class="panel grow" style="background: #EAE6DF; flex-direction: row; gap: 48px">
+<svg width="170" height="145" viewBox="0 0 40 34" fill="none" stroke="#123F4D" stroke-width="2.5" aria-label="Pergola mark: three posts under two slats"><path d="M4 34V8M20 34V8M36 34V8M1 8h38M1 3h38"/></svg>
+<p style="font-family: 'Archivo', Arial, sans-serif; font-size: 96px; font-weight: 700; font-stretch: 125%; letter-spacing: 6px; color: #123F4D; line-height: 1">MY HOME</p>
+</div>
+<div class="panel" style="width: 460px; background: #123F4D"><svg width="220" height="187" viewBox="0 0 40 34" fill="none" stroke="#FFFFFF" stroke-width="2.5" aria-label="Pergola mark in white"><path d="M4 34V8M20 34V8M36 34V8M1 8h38M1 3h38"/></svg></div>
+</div>
+<p style="max-width: 1400px; color: #3E5560">The mark is a pergola: posts and slats under an open roof. It ties the brand to Outdoor Living, and the wide capitals stand like architecture.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d3-system"><section id="d3-system" style="background: #FFFFFF; color: #123F4D">
+<h2 style="font-family: 'Archivo', Arial, sans-serif; font-stretch: 112%">Pergola: colour, type and use</h2>
+<div class="row" style="gap: 64px; flex: 1">
+<div style="width: 520px; display: flex; flex-direction: column; gap: 40px">
+<div class="swatches">
+<div class="swatch"><span class="chip" style="background: #123F4D"></span><p>Deep sea #123F4D</p></div>
+<div class="swatch"><span class="chip" style="background: #FFFFFF; border: 1px solid #D0D6D2; box-sizing: border-box"></span><p>White #FFFFFF</p></div>
+<div class="swatch"><span class="chip" style="background: #D7DED8"></span><p>Mist #D7DED8</p></div>
+<div class="swatch"><span class="chip" style="background: #6E7B4E"></span><p>Olive #6E7B4E</p></div>
+</div>
+<div style="display: flex; gap: 40px; align-items: baseline"><p style="font-family: 'Archivo', Arial, sans-serif; font-size: 96px; font-weight: 500; font-stretch: 125%; line-height: 1; color: #123F4D">Aa</p><p style="font-family: 'Archivo', Arial, sans-serif; font-size: 96px; font-stretch: 75%; line-height: 1; color: #123F4D">Aa</p></div>
+<p class="small">Archivo in two widths: wide for the logo and headlines, narrow for text</p>
+</div>
+<div class="grow" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div class="app"><div class="panel" style="height: 270px; background: #D7DED8"><div style="width: 400px; height: 230px; background: #123F4D; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; box-sizing: border-box"><svg width="44" height="37" viewBox="0 0 40 34" fill="none" stroke="#FFFFFF" stroke-width="2.5" aria-label="Pergola mark"><path d="M4 34V8M20 34V8M36 34V8M1 8h38M1 3h38"/></svg><p style="font-size: 24px; color: #CFE0E4">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #EAE6DF"><div style="width: 170px; height: 220px; background: #FFFFFF; border-top: 14px solid #6E7B4E; display: flex; align-items: center; justify-content: center"><svg width="80" height="68" viewBox="0 0 40 34" fill="none" stroke="#123F4D" stroke-width="2.5" aria-label="Pergola mark"><path d="M4 34V8M20 34V8M36 34V8M1 8h38M1 3h38"/></svg></div></div><p class="small">Shopping bag</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #9FB0AE"><div style="width: 560px; height: 120px; background: #123F4D; display: flex; align-items: center; justify-content: center; gap: 24px"><svg width="56" height="48" viewBox="0 0 40 34" fill="none" stroke="#FFFFFF" stroke-width="2.5" aria-label="Pergola mark"><path d="M4 34V8M20 34V8M36 34V8M1 8h38M1 3h38"/></svg><p style="font-family: 'Archivo', Arial, sans-serif; font-size: 44px; font-weight: 700; font-stretch: 125%; letter-spacing: 3px; color: #FFFFFF; line-height: 1">MY HOME</p></div></div><p class="small">Showroom sign</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #EAE6DF"><div style="width: 230px; height: 230px; background: #6E7B4E; display: flex; align-items: center; justify-content: center"><svg width="110" height="94" viewBox="0 0 40 34" fill="none" stroke="#FFFFFF" stroke-width="2.5" aria-label="Pergola mark"><path d="M4 34V8M20 34V8M36 34V8M1 8h38M1 3h38"/></svg></div></div><p class="small">Instagram profile</p></div>
+</div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d4-logo"><section id="d4-logo" style="background: #2A221D; color: #EFE8DE">
+<h2 style="font-family: 'Tenor Sans', Arial, sans-serif; font-weight: 400">Direction 4: Walnut</h2>
+<div class="row" style="height: 460px; gap: 32px">
+<div class="panel grow" style="background: #3A302A; flex-direction: row; gap: 48px">
+<svg width="104" height="144" viewBox="0 0 26 36" fill="none" stroke="#EFE8DE" stroke-width="2" aria-label="Doorway mark: two arches, one inside the other"><path d="M2 35V13a11 11 0 0 1 22 0v22"/><path d="M9 35V17a4 4 0 0 1 8 0v18"/></svg>
+<p style="font-family: 'Tenor Sans', Arial, sans-serif; font-size: 92px; letter-spacing: 22px; color: #EFE8DE; line-height: 1">MY HOME</p>
+</div>
+<div class="panel" style="width: 460px; background: #EFE8DE"><svg width="150" height="208" viewBox="0 0 26 36" fill="none" stroke="#2A221D" stroke-width="2" aria-label="Doorway mark on linen"><path d="M2 35V13a11 11 0 0 1 22 0v22"/><path d="M9 35V17a4 4 0 0 1 8 0v18"/></svg></div>
+</div>
+<p style="max-width: 1400px; color: #CFC4B6">Two arches, one inside the other: a doorway into a home. Spaced capitals in Tenor Sans, quiet and architectural, on warm dark wood tones.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d4-system"><section id="d4-system" style="background: #2A221D; color: #EFE8DE">
+<h2 style="font-family: 'Tenor Sans', Arial, sans-serif; font-weight: 400">Walnut: colour, type and use</h2>
+<div class="row" style="gap: 64px; flex: 1">
+<div style="width: 520px; display: flex; flex-direction: column; gap: 40px">
+<div class="swatches">
+<div class="swatch"><span class="chip" style="background: #2A221D; border: 1px solid #5A4E45; box-sizing: border-box"></span><p style="color: #EFE8DE">Walnut #2A221D</p></div>
+<div class="swatch"><span class="chip" style="background: #EFE8DE"></span><p style="color: #EFE8DE">Linen #EFE8DE</p></div>
+<div class="swatch"><span class="chip" style="background: #D9B48A"></span><p style="color: #EFE8DE">Oak #D9B48A</p></div>
+<div class="swatch"><span class="chip" style="background: #3A302A; border: 1px solid #5A4E45; box-sizing: border-box"></span><p style="color: #EFE8DE">Umber #3A302A</p></div>
+</div>
+<div style="display: flex; gap: 40px; align-items: baseline"><p style="font-family: 'Tenor Sans', Arial, sans-serif; font-size: 96px; line-height: 1; color: #EFE8DE">Aa</p><p style="font-family: 'Work Sans', Arial, sans-serif; font-size: 72px; line-height: 1; color: #EFE8DE">Aa</p></div>
+<p class="small" style="color: #BFB3A5">Tenor Sans for the logo and headlines, Work Sans for text</p>
+</div>
+<div class="grow" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div class="app"><div class="panel" style="height: 270px; background: #3A302A"><div style="width: 400px; height: 230px; background: #EFE8DE; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; box-sizing: border-box"><p style="font-family: 'Tenor Sans', Arial, sans-serif; font-size: 30px; letter-spacing: 7px; color: #2A221D">MY HOME</p><p style="font-size: 24px; color: #5A4E45">[Name], architect relations</p></div></div><p class="small" style="color: #BFB3A5">Business card</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #3A302A"><div style="width: 170px; height: 220px; background: #D9B48A; border-top: 14px solid #3A302A; display: flex; align-items: center; justify-content: center"><svg width="56" height="78" viewBox="0 0 26 36" fill="none" stroke="#2A221D" stroke-width="2" aria-label="Doorway mark"><path d="M2 35V13a11 11 0 0 1 22 0v22"/><path d="M9 35V17a4 4 0 0 1 8 0v18"/></svg></div></div><p class="small" style="color: #BFB3A5">Shopping bag</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #5A4E45"><div style="width: 560px; height: 120px; background: #1E1814; display: flex; align-items: center; justify-content: center; gap: 24px"><svg width="34" height="47" viewBox="0 0 26 36" fill="none" stroke="#EFE8DE" stroke-width="2" aria-label="Doorway mark"><path d="M2 35V13a11 11 0 0 1 22 0v22"/><path d="M9 35V17a4 4 0 0 1 8 0v18"/></svg><p style="font-family: 'Tenor Sans', Arial, sans-serif; font-size: 44px; letter-spacing: 10px; color: #EFE8DE; line-height: 1">MY HOME</p></div></div><p class="small" style="color: #BFB3A5">Showroom sign</p></div>
+<div class="app"><div class="panel" style="height: 270px; background: #3A302A"><div style="width: 230px; height: 230px; background: #2A221D; border: 1px solid #5A4E45; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="80" height="111" viewBox="0 0 26 36" fill="none" stroke="#D9B48A" stroke-width="2" aria-label="Doorway mark in oak"><path d="M2 35V13a11 11 0 0 1 22 0v22"/><path d="M9 35V17a4 4 0 0 1 8 0v18"/></svg></div></div><p class="small" style="color: #BFB3A5">Instagram profile</p></div>
+</div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d5"><section id="d5" style="background: #F3F2EE; color: #2E2E2C">
+<h2 style="font-family: 'Cinzel', Georgia, serif; font-weight: 600">Direction 5: Stone</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #D9D6CF">
+<svg width="120" height="120" viewBox="0 0 40 40" fill="none" stroke="#2E2E2C" stroke-width="2" aria-label="Keystone arch mark"><path d="M4 39V20a16 16 0 0 1 32 0v19"/><path d="M16 4.6L17.5 11h5L24 4.6"/></svg>
+<p style="font-family: 'Cinzel', Georgia, serif; font-size: 84px; font-weight: 600; letter-spacing: 8px; color: #2E2E2C; line-height: 1">MY HOME</p>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #2E2E2C"></span><p>Charcoal #2E2E2C</p></div>
+<div class="sw"><span class="c" style="background: #D9D6CF"></span><p>Limestone #D9D6CF</p></div>
+<div class="sw"><span class="c" style="background: #F3F2EE; border: 1px solid #C9C6BE"></span><p>Chalk #F3F2EE</p></div>
+<div class="sw"><span class="c" style="background: #5E6B4F"></span><p>Moss #5E6B4F</p></div>
+</div>
+<div><p style="font-family: 'Cinzel', Georgia, serif; font-size: 80px; line-height: 1; color: #2E2E2C">Aa</p><p class="small" style="margin-top: 8px">Cinzel with Inter for text</p></div>
+</div>
+</div>
+<p class="idea">Carved Roman capitals and a keystone, the stone that holds an arch together. Rooted in the stone houses of Gjirokastër and Berat.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d5-use"><section id="d5-use" style="background: #F3F2EE; color: #2E2E2C">
+<h2 style="font-family: 'Cinzel', Georgia, serif; font-weight: 600">Stone in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #D9D6CF"><div class="card-m" style="background: #F3F2EE"><p style="font-family: 'Cinzel', Georgia, serif; font-size: 30px; font-weight: 600; letter-spacing: 4px; color: #2E2E2C">MY HOME</p><p class="tiny" style="color: #4A4945">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #E4E1DA"><div class="bag" style="background: #2E2E2C; border-top-color: #5E6B4F"><svg width="80" height="80" viewBox="0 0 40 40" fill="none" stroke="#F3F2EE" stroke-width="2" aria-label="Keystone arch mark"><path d="M4 39V20a16 16 0 0 1 32 0v19"/><path d="M16 4.6L17.5 11h5L24 4.6"/></svg></div></div><p class="small">Shopping bag</p></div>
+<div class="use"><div class="panel" style="background: #B9B5AC"><div class="sign" style="background: #F3F2EE"><p style="font-family: 'Cinzel', Georgia, serif; font-size: 40px; font-weight: 600; letter-spacing: 6px; color: #2E2E2C">MY HOME</p></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #D9D6CF"><div class="ig" style="background: #5E6B4F"><svg width="120" height="120" viewBox="0 0 40 40" fill="none" stroke="#F3F2EE" stroke-width="2" aria-label="Keystone arch mark"><path d="M4 39V20a16 16 0 0 1 32 0v19"/><path d="M16 4.6L17.5 11h5L24 4.6"/></svg></div></div><p class="small">Instagram profile</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d6"><section id="d6" style="background: #F6F4F0; color: #1B1B1B">
+<h2 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400">Direction 6: Monogram</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #5A1F24; gap: 48px">
+<p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 240px; letter-spacing: -14px; color: #F1EEE8; line-height: 0.9">mh</p>
+<p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 56px; color: #F1EEE8; line-height: 1.05">my<br>home</p>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #1B1B1B"></span><p>Ink #1B1B1B</p></div>
+<div class="sw"><span class="c" style="background: #F1EEE8; border: 1px solid #D5D0C6"></span><p>Bone #F1EEE8</p></div>
+<div class="sw"><span class="c" style="background: #5A1F24"></span><p>Oxblood #5A1F24</p></div>
+<div class="sw"><span class="c" style="background: #D8C8C0"></span><p>Blush stone #D8C8C0</p></div>
+</div>
+<div><p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 80px; line-height: 1">Aa</p><p class="small" style="margin-top: 8px">DM Serif Display with Inter for text</p></div>
+</div>
+</div>
+<p class="idea">A tight lower-case “mh” that works alone, like a fashion house. Bold enough for a bag, a door handle or an embroidered cushion.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d6-use"><section id="d6-use" style="background: #F6F4F0; color: #1B1B1B">
+<h2 style="font-family: 'DM Serif Display', Georgia, serif; font-weight: 400">Monogram in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #D8C8C0"><div class="card-m" style="background: #F1EEE8"><p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 56px; letter-spacing: -3px; color: #5A1F24; line-height: 1">mh</p><p class="tiny" style="color: #4A4646">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #E7DED8"><div class="bag" style="background: #5A1F24; border-top-color: #1B1B1B"><p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 84px; letter-spacing: -5px; color: #F1EEE8; line-height: 1">mh</p></div></div><p class="small">Shopping bag</p></div>
+<div class="use"><div class="panel" style="background: #A89890"><div class="sign" style="background: #1B1B1B"><p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 52px; color: #F1EEE8; line-height: 1">my home</p></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #D8C8C0"><div class="ig" style="background: #5A1F24"><p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 130px; letter-spacing: -8px; color: #F1EEE8; line-height: 1">mh</p></div></div><p class="small">Instagram profile</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d7"><section id="d7" style="background: #F5F4F0; color: #1D1D1B">
+<h2 style="font-family: 'Lexend', Arial, sans-serif; font-weight: 500">Direction 7: Bauhaus</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #FFFFFF; border: 1px solid #E2E0DA">
+<svg width="210" height="70" viewBox="0 0 210 70" aria-label="Three shapes: a circle, a square and a triangle, for lamp, table and chair"><circle cx="35" cy="35" r="33" fill="#C9962B"/><rect x="72" y="2" width="66" height="66" fill="#2D4F8C"/><path d="M144 68L176 2l32 66z" fill="#1D1D1B"/></svg>
+<p style="font-family: 'Lexend', Arial, sans-serif; font-size: 96px; font-weight: 500; letter-spacing: -3px; color: #1D1D1B; line-height: 1">my home</p>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #1D1D1B"></span><p>Ink #1D1D1B</p></div>
+<div class="sw"><span class="c" style="background: #F5F4F0; border: 1px solid #D6D4CE"></span><p>Paper #F5F4F0</p></div>
+<div class="sw"><span class="c" style="background: #C9962B"></span><p>Ochre #C9962B</p></div>
+<div class="sw"><span class="c" style="background: #2D4F8C"></span><p>Cobalt #2D4F8C</p></div>
+</div>
+<div><p style="font-family: 'Lexend', Arial, sans-serif; font-size: 80px; font-weight: 500; line-height: 1">Aa</p><p class="small" style="margin-top: 8px">Lexend for everything</p></div>
+</div>
+</div>
+<p class="idea">Circle, square and triangle: a lamp, a table and a chair. A nod to modernist furniture, playful but precise, and easy to animate online.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d7-use"><section id="d7-use" style="background: #F5F4F0; color: #1D1D1B">
+<h2 style="font-family: 'Lexend', Arial, sans-serif; font-weight: 500">Bauhaus in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #E8E6E0"><div class="card-m" style="background: #FFFFFF"><svg width="105" height="35" viewBox="0 0 210 70" aria-label="Circle, square and triangle mark"><circle cx="35" cy="35" r="33" fill="#C9962B"/><rect x="72" y="2" width="66" height="66" fill="#2D4F8C"/><path d="M144 68L176 2l32 66z" fill="#1D1D1B"/></svg><p class="tiny" style="color: #4A4945">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #E8E6E0"><div class="bag" style="background: #C9962B; border-top-color: #2D4F8C"><p style="font-family: 'Lexend', Arial, sans-serif; font-size: 34px; font-weight: 500; color: #1D1D1B">my home</p></div></div><p class="small">Shopping bag</p></div>
+<div class="use"><div class="panel" style="background: #A9B3C4"><div class="sign" style="background: #FFFFFF"><svg width="90" height="30" viewBox="0 0 210 70" aria-label="Circle, square and triangle mark"><circle cx="35" cy="35" r="33" fill="#C9962B"/><rect x="72" y="2" width="66" height="66" fill="#2D4F8C"/><path d="M144 68L176 2l32 66z" fill="#1D1D1B"/></svg><p style="font-family: 'Lexend', Arial, sans-serif; font-size: 40px; font-weight: 500; color: #1D1D1B">my home</p></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #E8E6E0"><div class="ig" style="background: #2D4F8C"><svg width="180" height="60" viewBox="0 0 210 70" aria-label="Circle, square and triangle mark in light colours"><circle cx="35" cy="35" r="33" fill="#C9962B"/><rect x="72" y="2" width="66" height="66" fill="#F5F4F0"/><path d="M144 68L176 2l32 66z" fill="#1D1D1B"/></svg></div></div><p class="small">Instagram profile</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d8"><section id="d8" style="background: #FBFBFA; color: #161616">
+<h2 style="font-family: 'Manrope', Arial, sans-serif; font-weight: 400">Direction 8: Linea</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #E6E6E3">
+<svg width="120" height="110" viewBox="0 0 60 55" fill="none" stroke="#161616" stroke-width="1.5" aria-label="A house drawn in one continuous line"><path d="M2 53V24L30 3l28 21v29H38V34H22v19z"/></svg>
+<p style="font-family: 'Manrope', Arial, sans-serif; font-size: 104px; font-weight: 200; letter-spacing: -2px; color: #161616; line-height: 1">my home</p>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #161616"></span><p>Black #161616</p></div>
+<div class="sw"><span class="c" style="background: #FBFBFA; border: 1px solid #D2D2CE"></span><p>White #FBFBFA</p></div>
+<div class="sw"><span class="c" style="background: #E6E6E3"></span><p>Fog #E6E6E3</p></div>
+<div class="sw"><span class="c" style="background: #A7A7A2"></span><p>Silver #A7A7A2</p></div>
+</div>
+<div><p style="font-family: 'Manrope', Arial, sans-serif; font-size: 80px; font-weight: 200; line-height: 1">Aa</p><p class="small" style="margin-top: 8px">Manrope, very light to semibold</p></div>
+</div>
+</div>
+<p class="idea">A house drawn in one unbroken line, like an architect’s first sketch. Black and white only: the products bring the colour.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d8-use"><section id="d8-use" style="background: #FBFBFA; color: #161616">
+<h2 style="font-family: 'Manrope', Arial, sans-serif; font-weight: 400">Linea in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #E6E6E3"><div class="card-m" style="background: #FFFFFF"><svg width="40" height="37" viewBox="0 0 60 55" fill="none" stroke="#161616" stroke-width="2" aria-label="One-line house mark"><path d="M2 53V24L30 3l28 21v29H38V34H22v19z"/></svg><p class="tiny" style="color: #5F5F5B">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #E6E6E3"><div class="bag" style="background: #FFFFFF; border-top-color: #161616"><p style="font-family: 'Manrope', Arial, sans-serif; font-size: 36px; font-weight: 200; color: #161616">my home</p></div></div><p class="small">Shopping bag</p></div>
+<div class="use"><div class="panel" style="background: #A7A7A2"><div class="sign" style="background: #161616"><svg width="36" height="33" viewBox="0 0 60 55" fill="none" stroke="#FBFBFA" stroke-width="2" aria-hidden="true"><path d="M2 53V24L30 3l28 21v29H38V34H22v19z"/></svg><p style="font-family: 'Manrope', Arial, sans-serif; font-size: 44px; font-weight: 200; color: #FBFBFA">my home</p></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #E6E6E3"><div class="ig" style="background: #161616"><svg width="120" height="110" viewBox="0 0 60 55" fill="none" stroke="#FBFBFA" stroke-width="1.5" aria-label="One-line house mark"><path d="M2 53V24L30 3l28 21v29H38V34H22v19z"/></svg></div></div><p class="small">Instagram profile</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d9"><section id="d9" style="background: #DCE6EC; color: #1B2A41">
+<h2 style="font-family: 'Fraunces', Georgia, serif; font-weight: 400">Direction 9: Adriatic</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #FAFBFB; flex-direction: column; gap: 20px">
+<p style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 140px; color: #1B2A41; line-height: 1">my home</p>
+<svg width="300" height="24" viewBox="0 0 300 24" fill="none" stroke="#CDB89A" stroke-width="3" aria-label="A soft wave line under the name"><path d="M2 12c25-14 50-14 75 0s50 14 75 0 50-14 75 0 50 14 71 0"/></svg>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #1B2A41"></span><p>Navy #1B2A41</p></div>
+<div class="sw"><span class="c" style="background: #DCE6EC; border: 1px solid #B7C6CF"></span><p>Sky #DCE6EC</p></div>
+<div class="sw"><span class="c" style="background: #FAFBFB; border: 1px solid #B7C6CF"></span><p>Shell #FAFBFB</p></div>
+<div class="sw"><span class="c" style="background: #CDB89A"></span><p>Sand #CDB89A</p></div>
+</div>
+<div><p style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 80px; line-height: 1">Aa</p><p class="small" style="margin-top: 8px; color: #3B4A5E">Fraunces italic with Inter for text</p></div>
+</div>
+</div>
+<p class="idea">A soft italic name over a wave: summer on the Albanian coast, villas and beach clubs. Light, relaxed and still refined.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d9-use"><section id="d9-use" style="background: #FAFBFB; color: #1B2A41">
+<h2 style="font-family: 'Fraunces', Georgia, serif; font-weight: 400">Adriatic in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #DCE6EC"><div class="card-m" style="background: #FAFBFB"><p style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 40px; color: #1B2A41; line-height: 1">my home</p><p class="tiny" style="color: #3B4A5E">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #DCE6EC"><div class="bag" style="background: #CDB89A; border-top-color: #1B2A41"><p style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 40px; color: #1B2A41">my home</p></div></div><p class="small">Beach bag</p></div>
+<div class="use"><div class="panel" style="background: #B7C6CF"><div class="sign" style="background: #1B2A41; flex-direction: column; gap: 4px"><p style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 48px; color: #FAFBFB; line-height: 1">my home</p><svg width="150" height="12" viewBox="0 0 300 24" fill="none" stroke="#CDB89A" stroke-width="3" aria-hidden="true"><path d="M2 12c25-14 50-14 75 0s50 14 75 0 50-14 75 0 50 14 71 0"/></svg></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #DCE6EC"><div class="ig" style="background: #1B2A41; flex-direction: column; gap: 10px"><p style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 52px; color: #FAFBFB; line-height: 1">my home</p><svg width="150" height="12" viewBox="0 0 300 24" fill="none" stroke="#CDB89A" stroke-width="3" aria-hidden="true"><path d="M2 12c25-14 50-14 75 0s50 14 75 0 50-14 75 0 50 14 71 0"/></svg></div></div><p class="small">Instagram profile</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d10"><section id="d10" style="background: #FAFAFA; color: #202124">
+<h2 style="font-family: 'Syne', Arial, sans-serif; font-weight: 700">Direction 10: Nexus</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #202124">
+<svg width="140" height="60" viewBox="0 0 140 60" aria-label="Two squares joined by a line: Europe and Albania connected"><rect x="2" y="12" width="36" height="36" fill="#2F4BD8"/><rect x="102" y="12" width="36" height="36" fill="#FAFAFA"/><path d="M38 30h64" stroke="#FAFAFA" stroke-width="3"/></svg>
+<p style="font-family: 'Syne', Arial, sans-serif; font-size: 92px; font-weight: 700; letter-spacing: -1px; color: #FAFAFA; line-height: 1">MY HOME</p>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #202124"></span><p>Graphite #202124</p></div>
+<div class="sw"><span class="c" style="background: #FAFAFA; border: 1px solid #D3D5DA"></span><p>White #FAFAFA</p></div>
+<div class="sw"><span class="c" style="background: #E4E6EA"></span><p>Cloud #E4E6EA</p></div>
+<div class="sw"><span class="c" style="background: #2F4BD8"></span><p>Cobalt #2F4BD8</p></div>
+</div>
+<div><p style="font-family: 'Syne', Arial, sans-serif; font-size: 80px; font-weight: 700; line-height: 1">Aa</p><p class="small" style="margin-top: 8px">Syne with Inter for text</p></div>
+</div>
+</div>
+<p class="idea">Two squares joined by a line: European makers connected to Albanian homes. It names the Nexus idea and suits a digital platform.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d10-use"><section id="d10-use" style="background: #FAFAFA; color: #202124">
+<h2 style="font-family: 'Syne', Arial, sans-serif; font-weight: 700">Nexus in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #E4E6EA"><div class="card-m" style="background: #202124"><svg width="84" height="36" viewBox="0 0 140 60" aria-label="Two connected squares mark"><rect x="2" y="12" width="36" height="36" fill="#2F4BD8"/><rect x="102" y="12" width="36" height="36" fill="#FAFAFA"/><path d="M38 30h64" stroke="#FAFAFA" stroke-width="4"/></svg><p class="tiny" style="color: #C6C8CD">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #E4E6EA"><div class="bag" style="background: #2F4BD8; border-top-color: #202124"><p style="font-family: 'Syne', Arial, sans-serif; font-size: 30px; font-weight: 700; color: #FFFFFF">MY HOME</p></div></div><p class="small">Shopping bag</p></div>
+<div class="use"><div class="panel" style="background: #C6C8CD"><div class="sign" style="background: #FFFFFF"><svg width="70" height="30" viewBox="0 0 140 60" aria-hidden="true"><rect x="2" y="12" width="36" height="36" fill="#2F4BD8"/><rect x="102" y="12" width="36" height="36" fill="#202124"/><path d="M38 30h64" stroke="#202124" stroke-width="4"/></svg><p style="font-family: 'Syne', Arial, sans-serif; font-size: 36px; font-weight: 700; color: #202124">MY HOME</p></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #E4E6EA"><div class="ig" style="background: #202124"><svg width="180" height="77" viewBox="0 0 140 60" aria-label="Two connected squares mark"><rect x="2" y="12" width="36" height="36" fill="#2F4BD8"/><rect x="102" y="12" width="36" height="36" fill="#FAFAFA"/><path d="M38 30h64" stroke="#FAFAFA" stroke-width="4"/></svg></div></div><p class="small">Instagram and app icon</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d11"><section id="d11" style="background: #EDE9DF; color: #2F2E1E">
+<h2 style="font-family: 'Gloock', Georgia, serif; font-weight: 400">Direction 11: Olive</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #2F2E1E">
+<svg width="90" height="130" viewBox="0 0 30 44" fill="none" aria-label="An olive branch with three leaves"><path d="M15 43V6" stroke="#B9862F" stroke-width="1.6"/><ellipse cx="9" cy="16" rx="3.2" ry="8" transform="rotate(-35 9 16)" fill="#B9862F"/><ellipse cx="21" cy="24" rx="3.2" ry="8" transform="rotate(35 21 24)" fill="#B9862F"/><ellipse cx="9" cy="32" rx="3.2" ry="8" transform="rotate(-35 9 32)" fill="#B9862F"/></svg>
+<p style="font-family: 'Gloock', Georgia, serif; font-size: 112px; color: #EDE9DF; line-height: 1">My Home</p>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #2F2E1E"></span><p>Olive black #2F2E1E</p></div>
+<div class="sw"><span class="c" style="background: #EDE9DF; border: 1px solid #C8C2B3"></span><p>Bone #EDE9DF</p></div>
+<div class="sw"><span class="c" style="background: #B9862F"></span><p>Ochre #B9862F</p></div>
+<div class="sw"><span class="c" style="background: #A3A68A"></span><p>Sage #A3A68A</p></div>
+</div>
+<div><p style="font-family: 'Gloock', Georgia, serif; font-size: 80px; line-height: 1">Aa</p><p class="small" style="margin-top: 8px; color: #4E4C3A">Gloock with Inter for text</p></div>
+</div>
+</div>
+<p class="idea">An olive branch, the oldest Mediterranean sign of home and welcome. Earthy colours that sit well with wood, stone and linen.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d11-use"><section id="d11-use" style="background: #EDE9DF; color: #2F2E1E">
+<h2 style="font-family: 'Gloock', Georgia, serif; font-weight: 400">Olive in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #D4CDBD"><div class="card-m" style="background: #EDE9DF"><p style="font-family: 'Gloock', Georgia, serif; font-size: 40px; color: #2F2E1E; line-height: 1">My Home</p><p class="tiny" style="color: #4E4C3A">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #D4CDBD"><div class="bag" style="background: #2F2E1E; border-top-color: #B9862F"><svg width="54" height="80" viewBox="0 0 30 44" fill="none" aria-label="Olive branch mark"><path d="M15 43V6" stroke="#B9862F" stroke-width="1.6"/><ellipse cx="9" cy="16" rx="3.2" ry="8" transform="rotate(-35 9 16)" fill="#B9862F"/><ellipse cx="21" cy="24" rx="3.2" ry="8" transform="rotate(35 21 24)" fill="#B9862F"/><ellipse cx="9" cy="32" rx="3.2" ry="8" transform="rotate(-35 9 32)" fill="#B9862F"/></svg></div></div><p class="small">Shopping bag</p></div>
+<div class="use"><div class="panel" style="background: #A3A68A"><div class="sign" style="background: #EDE9DF"><svg width="26" height="38" viewBox="0 0 30 44" fill="none" aria-hidden="true"><path d="M15 43V6" stroke="#2F2E1E" stroke-width="2"/><ellipse cx="9" cy="16" rx="3.2" ry="8" transform="rotate(-35 9 16)" fill="#B9862F"/><ellipse cx="21" cy="24" rx="3.2" ry="8" transform="rotate(35 21 24)" fill="#B9862F"/><ellipse cx="9" cy="32" rx="3.2" ry="8" transform="rotate(-35 9 32)" fill="#B9862F"/></svg><p style="font-family: 'Gloock', Georgia, serif; font-size: 48px; color: #2F2E1E">My Home</p></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #D4CDBD"><div class="ig" style="background: #B9862F"><svg width="80" height="118" viewBox="0 0 30 44" fill="none" aria-label="Olive branch mark"><path d="M15 43V6" stroke="#2F2E1E" stroke-width="1.6"/><ellipse cx="9" cy="16" rx="3.2" ry="8" transform="rotate(-35 9 16)" fill="#2F2E1E"/><ellipse cx="21" cy="24" rx="3.2" ry="8" transform="rotate(35 21 24)" fill="#2F2E1E"/><ellipse cx="9" cy="32" rx="3.2" ry="8" transform="rotate(-35 9 32)" fill="#2F2E1E"/></svg></div></div><p class="small">Instagram profile</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="d12"><section id="d12" style="background: #141B2D; color: #F5F3EE">
+<h2 style="font-family: 'Marcellus', Georgia, serif; font-weight: 400">Direction 12: Night</h2>
+<div class="dir-row">
+<div class="logo-panel" style="background: #1D2539; flex-direction: column; gap: 28px">
+<div style="width: 110px; height: 110px; border: 2px solid #CBB68B; display: flex; align-items: center; justify-content: center"><p style="font-family: 'Marcellus', Georgia, serif; font-size: 64px; color: #CBB68B; line-height: 1">M</p></div>
+<div style="display: flex; align-items: center; gap: 28px"><span style="width: 90px; height: 2px; background: #CBB68B"></span><p style="font-family: 'Marcellus', Georgia, serif; font-size: 76px; letter-spacing: 14px; color: #F5F3EE; line-height: 1">MY HOME</p><span style="width: 90px; height: 2px; background: #CBB68B"></span></div>
+</div>
+<div class="side">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sw"><span class="c" style="background: #141B2D; border: 1px solid #3A4256"></span><p>Night #141B2D</p></div>
+<div class="sw"><span class="c" style="background: #F5F3EE"></span><p>Pearl #F5F3EE</p></div>
+<div class="sw"><span class="c" style="background: #CBB68B"></span><p>Champagne #CBB68B</p></div>
+<div class="sw"><span class="c" style="background: #3A4256"></span><p>Slate #3A4256</p></div>
+</div>
+<div><p style="font-family: 'Marcellus', Georgia, serif; font-size: 80px; line-height: 1">Aa</p><p class="small" style="margin-top: 8px; color: #B9BCC6">Marcellus with Inter for text</p></div>
+</div>
+</div>
+<p class="idea" style="color: #D8D6D0">Night blue and champagne, like a five-star hotel lobby. A framed initial and spaced capitals for hotels, resorts and private villas.</p>
+
+</section>
+</div>
+<div class="slide" data-id="d12-use"><section id="d12-use" style="background: #141B2D; color: #F5F3EE">
+<h2 style="font-family: 'Marcellus', Georgia, serif; font-weight: 400">Night in use</h2>
+<div class="uses">
+<div class="use"><div class="panel" style="background: #1D2539"><div class="card-m" style="background: #141B2D; border: 1px solid #CBB68B"><span style="width: 52px; height: 52px; border: 1.5px solid #CBB68B; display: flex; align-items: center; justify-content: center; font-family: 'Marcellus', Georgia, serif; font-size: 30px; color: #CBB68B">M</span><p class="tiny" style="color: #B9BCC6">[Name], architect relations</p></div></div><p class="small">Business card</p></div>
+<div class="use"><div class="panel" style="background: #1D2539"><div class="bag" style="background: #F5F3EE; border-top-color: #CBB68B"><p style="font-family: 'Marcellus', Georgia, serif; font-size: 26px; letter-spacing: 5px; color: #141B2D">MY HOME</p></div></div><p class="small">Shopping bag</p></div>
+<div class="use"><div class="panel" style="background: #3A4256"><div class="sign" style="background: #141B2D"><p style="font-family: 'Marcellus', Georgia, serif; font-size: 36px; letter-spacing: 8px; color: #CBB68B">MY HOME</p></div></div><p class="small">Showroom sign</p></div>
+<div class="use"><div class="panel" style="background: #1D2539"><div class="ig" style="background: #141B2D; border: 1px solid #3A4256"><span style="width: 130px; height: 130px; border: 2px solid #CBB68B; display: flex; align-items: center; justify-content: center; font-family: 'Marcellus', Georgia, serif; font-size: 76px; color: #CBB68B">M</span></div></div><p class="small">Instagram profile</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="compare"><section id="compare">
+<h2>Directions 1 to 4 side by side</h2>
+<div class="cols4" style="flex: 1">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="panel" style="height: 220px; background: #FFFFFF; border: 1px solid #E3E1DC"><p style="font-family: 'Instrument Sans', Arial, sans-serif; font-size: 60px; font-weight: 600; letter-spacing: -2.5px; color: #1C1C1C; line-height: 1">myhome<span style="display: inline-block; width: 14px; height: 14px; background: #1F4E6B; margin-left: 3px"></span></p></div>
+<h3>1 Gallery</h3>
+<p>Calm and modern, closest to Vitra.</p>
+<p class="small">Watch: can feel neutral.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="panel" style="height: 220px; background: #1E2B25"><p style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 58px; letter-spacing: 1px; color: #F7F7F5; line-height: 1">My Home</p></div>
+<h3>2 Atelier</h3>
+<p>Classic luxury with 1993 heritage.</p>
+<p class="small">Watch: can read traditional.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="panel" style="height: 220px; background: #123F4D; flex-direction: row; gap: 18px"><svg width="54" height="46" viewBox="0 0 40 34" fill="none" stroke="#FFFFFF" stroke-width="2.5" aria-label="Pergola mark"><path d="M4 34V8M20 34V8M36 34V8M1 8h38M1 3h38"/></svg><p style="font-family: 'Archivo', Arial, sans-serif; font-size: 34px; font-weight: 700; font-stretch: 125%; letter-spacing: 2px; color: #FFFFFF; line-height: 1">MY HOME</p></div>
+<h3>3 Pergola</h3>
+<p>Bold, coastal, led by Outdoor Living.</p>
+<p class="small">Watch: says outdoor more than furniture.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="panel" style="height: 220px; background: #2A221D; flex-direction: row; gap: 18px"><svg width="34" height="47" viewBox="0 0 26 36" fill="none" stroke="#EFE8DE" stroke-width="2" aria-label="Doorway mark"><path d="M2 35V13a11 11 0 0 1 22 0v22"/><path d="M9 35V17a4 4 0 0 1 8 0v18"/></svg><p style="font-family: 'Tenor Sans', Arial, sans-serif; font-size: 34px; letter-spacing: 8px; color: #EFE8DE; line-height: 1">MY HOME</p></div>
+<h3>4 Walnut</h3>
+<p>Warm and material, made for architects.</p>
+<p class="small">Watch: needs excellent photography.</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="compare2"><section id="compare2">
+<h2>Directions 5 to 12 side by side</h2>
+<div class="cols4" style="row-gap: 48px">
+<div class="mini"><div class="panel" style="background: #D9D6CF"><p style="font-family: 'Cinzel', Georgia, serif; font-size: 40px; font-weight: 600; letter-spacing: 4px; color: #2E2E2C; line-height: 1">MY HOME</p></div><h3>5 Stone</h3><p>Carved, Albanian, permanent.</p></div>
+<div class="mini"><div class="panel" style="background: #5A1F24"><p style="font-family: 'DM Serif Display', Georgia, serif; font-size: 96px; letter-spacing: -6px; color: #F1EEE8; line-height: 1">mh</p></div><h3>6 Monogram</h3><p>Fashion-house, bold initials.</p></div>
+<div class="mini"><div class="panel" style="background: #FFFFFF; border: 1px solid #E2E0DA"><svg width="90" height="30" viewBox="0 0 210 70" aria-label="Circle, square and triangle"><circle cx="35" cy="35" r="33" fill="#C9962B"/><rect x="72" y="2" width="66" height="66" fill="#2D4F8C"/><path d="M144 68L176 2l32 66z" fill="#1D1D1B"/></svg><p style="font-family: 'Lexend', Arial, sans-serif; font-size: 40px; font-weight: 500; color: #1D1D1B; line-height: 1">my home</p></div><h3>7 Bauhaus</h3><p>Playful, modernist, memorable.</p></div>
+<div class="mini"><div class="panel" style="background: #E6E6E3"><p style="font-family: 'Manrope', Arial, sans-serif; font-size: 52px; font-weight: 200; color: #161616; line-height: 1">my home</p></div><h3>8 Linea</h3><p>Minimal, black and white.</p></div>
+<div class="mini"><div class="panel" style="background: #DCE6EC"><p style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 60px; color: #1B2A41; line-height: 1">my home</p></div><h3>9 Adriatic</h3><p>Coastal, relaxed, summery.</p></div>
+<div class="mini"><div class="panel" style="background: #202124"><p style="font-family: 'Syne', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #FAFAFA; line-height: 1">MY HOME</p></div><h3>10 Nexus</h3><p>Digital, connected, modern.</p></div>
+<div class="mini"><div class="panel" style="background: #2F2E1E"><p style="font-family: 'Gloock', Georgia, serif; font-size: 52px; color: #EDE9DF; line-height: 1">My Home</p></div><h3>11 Olive</h3><p>Earthy, Mediterranean, warm.</p></div>
+<div class="mini"><div class="panel" style="background: #141B2D"><p style="font-family: 'Marcellus', Georgia, serif; font-size: 38px; letter-spacing: 7px; color: #F5F3EE; line-height: 1">MY HOME</p></div><h3>12 Night</h3><p>Hotel luxury, night and gold.</p></div>
+</div>
+
+</section>
+</div>
+<div class="slide" data-id="next"><section id="next" class="dark">
+<h2>What we need from you today</h2>
+<ol style="margin: 0; padding-left: 48px; display: flex; flex-direction: column; gap: 28px; font-size: 36px; line-height: 1.35; color: #F2F1EE">
+<li>Choose one direction, or two to refine side by side.</li>
+<li>Tell us what to keep or change in it: logo, colours or type.</li>
+<li>Confirm the four words: European, quiet, architectural, warm.</li>
+</ol>
+<div style="margin-top: auto; border-top: 1px solid #3A3A3A; padding-top: 40px; display: flex; flex-direction: column; gap: 12px">
+<h3>Then</h3>
+<p>We refine the chosen logo and design the website layout in that identity: home page, brand pages, product pages and the architects’ area.</p>
+</div>
+
+</section>
+</div>
+</div></div>
+<div class="bar"><a href="./">All files</a><button id="prev" aria-label="Previous slide">Previous</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button></div>
+<script>
+const list=[...document.querySelectorAll('.slide')];const frame=document.getElementById('frame');
+let i=Math.max(0,Math.min(list.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-56)/1080);frame.style.transform='scale('+s+')';}
+function show(n){i=Math.max(0,Math.min(list.length-1,n));list.forEach((el,k)=>el.classList.toggle('on',k===i));document.getElementById('count').textContent=(i+1)+' / '+list.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}});
+addEventListener('resize',fit);fit();show(i);
+</script></body></html>

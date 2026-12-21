@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Home — Website mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',Arial,sans-serif;color:#1A1A1A;background:#FAFAF8}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;font-size:15px}
+.top nav{display:flex;gap:24px}
+:focus-visible{outline:2px solid #1F4E6B;outline-offset:3px}
+h1{font-size:40px;font-weight:500;letter-spacing:-1px;margin:24px 32px 8px}
+.intro{margin:0 32px 32px;color:#4A4A4A;font-size:17px;max-width:680px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px;padding:0 32px 64px}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.thumb{width:100%;aspect-ratio:1440/1760;overflow:hidden;position:relative;background:#EEE;border:1px solid #E3E1DC}
+.thumb iframe{position:absolute;top:0;left:0;width:1440px;height:1760px;border:0;transform-origin:0 0;pointer-events:none}
+.card span{font-size:17px;font-weight:500}
+</style></head><body>
+<div class="top"><a href="./">My Home — brand identity</a><nav><a href="presentation.html">Presentation</a><a href="mockups.html" aria-current="page">Website mockups</a></nav></div>
+<h1>Website mockups</h1>
+<p class="intro">One home page per identity direction. Grey boxes are places for photos. Select a mockup to see it at full size.</p>
+<div class="grid">
+<a class="card" href="mockups/Main.html"><div class="thumb"><iframe src="mockups/Main.html" title="1 — Gallery mockup" loading="lazy" tabindex="-1"></iframe></div><span>1 — Gallery</span></a>
+<a class="card" href="mockups/Atelier.html"><div class="thumb"><iframe src="mockups/Atelier.html" title="2 — Atelier mockup" loading="lazy" tabindex="-1"></iframe></div><span>2 — Atelier</span></a>
+<a class="card" href="mockups/Pergola.html"><div class="thumb"><iframe src="mockups/Pergola.html" title="3 — Pergola mockup" loading="lazy" tabindex="-1"></iframe></div><span>3 — Pergola</span></a>
+<a class="card" href="mockups/Walnut.html"><div class="thumb"><iframe src="mockups/Walnut.html" title="4 — Walnut mockup" loading="lazy" tabindex="-1"></iframe></div><span>4 — Walnut</span></a>
+<a class="card" href="mockups/Stone.html"><div class="thumb"><iframe src="mockups/Stone.html" title="5 — Stone mockup" loading="lazy" tabindex="-1"></iframe></div><span>5 — Stone</span></a>
+<a class="card" href="mockups/Monogram.html"><div class="thumb"><iframe src="mockups/Monogram.html" title="6 — Monogram mockup" loading="lazy" tabindex="-1"></iframe></div><span>6 — Monogram</span></a>
+<a class="card" href="mockups/Bauhaus.html"><div class="thumb"><iframe src="mockups/Bauhaus.html" title="7 — Bauhaus mockup" loading="lazy" tabindex="-1"></iframe></div><span>7 — Bauhaus</span></a>
+<a class="card" href="mockups/Linea.html"><div class="thumb"><iframe src="mockups/Linea.html" title="8 — Linea mockup" loading="lazy" tabindex="-1"></iframe></div><span>8 — Linea</span></a>
+<a class="card" href="mockups/Adriatic.html"><div class="thumb"><iframe src="mockups/Adriatic.html" title="9 — Adriatic mockup" loading="lazy" tabindex="-1"></iframe></div><span>9 — Adriatic</span></a>
+<a class="card" href="mockups/Nexus.html"><div class="thumb"><iframe src="mockups/Nexus.html" title="10 — Nexus mockup" loading="lazy" tabindex="-1"></iframe></div><span>10 — Nexus</span></a>
+<a class="card" href="mockups/Olive.html"><div class="thumb"><iframe src="mockups/Olive.html" title="11 — Olive mockup" loading="lazy" tabindex="-1"></iframe></div><span>11 — Olive</span></a>
+<a class="card" href="mockups/Night.html"><div class="thumb"><iframe src="mockups/Night.html" title="12 — Night mockup" loading="lazy" tabindex="-1"></iframe></div><span>12 — Night</span></a>
+</div>
+<script>
+function fit(){document.querySelectorAll('.thumb').forEach(t=>{t.querySelector('iframe').style.transform='scale('+(t.clientWidth/1440)+')'})}
+addEventListener('resize',fit);fit();
+</script></body></html>
