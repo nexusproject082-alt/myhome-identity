@@ -572,13 +572,13 @@ html,body{margin:0;height:100%;background:#2B2B2A;overflow:hidden}
 </section>
 </div>
 </div></div>
-<div class="bar"><a href="./">All files</a><button id="prev" aria-label="Previous slide">Previous</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button></div>
+<div class="bar"><a href="./">All files</a><button id="nav-prev" aria-label="Previous slide">Previous</button><span id="nav-count" aria-live="polite"></span><button id="nav-next" aria-label="Next slide">Next</button></div>
 <script>
 const list=[...document.querySelectorAll('.slide')];const frame=document.getElementById('frame');
 let i=Math.max(0,Math.min(list.length-1,(parseInt(location.hash.slice(1))||1)-1));
 function fit(){const s=Math.min(innerWidth/1920,(innerHeight-56)/1080);frame.style.transform='scale('+s+')';}
-function show(n){i=Math.max(0,Math.min(list.length-1,n));list.forEach((el,k)=>el.classList.toggle('on',k===i));document.getElementById('count').textContent=(i+1)+' / '+list.length;history.replaceState(null,'','#'+(i+1));}
-document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+function show(n){i=Math.max(0,Math.min(list.length-1,n));list.forEach((el,k)=>el.classList.toggle('on',k===i));document.getElementById('nav-count').textContent=(i+1)+' / '+list.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('nav-prev').onclick=()=>show(i-1);document.getElementById('nav-next').onclick=()=>show(i+1);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}});
 addEventListener('resize',fit);fit();show(i);
 </script></body></html>
