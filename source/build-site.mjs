@@ -180,6 +180,8 @@ small{display:block;margin-top:64px;color:#6A6A6A;font-size:14px}
 <a href="mockups/Showroom-Mobile.html"><strong>Showroom, mobile</strong>Phone version.</a>
 <a href="mockups/Contact-Desktop.html"><strong>Contact page</strong>Desktop version.</a>
 <a href="mockups/Contact-Mobile.html"><strong>Contact, mobile</strong>Phone version.</a>
+<a href="mockups/sq/Home-Desktop.html"><strong>Albanian version</strong>Faqja kryesore në shqip, desktop.</a>
+<a href="mockups/sq/Home-Mobile.html"><strong>Albanian version, mobile</strong>Faqja kryesore në shqip, celular.</a>
 </div>
 <small>Concepts only. The chosen direction will be refined.</small>
 </main></body></html>

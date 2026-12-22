@@ -19,3 +19,13 @@ node ../build-site.mjs . ../..  # writes the site into the repository root
 ```
 
 The two numbers are the measured page heights. After changing a page, serve `source/` with any static server, open `v2/canvas/measure.html`, read `window.REPORT`, and use the new heights.
+
+## Albanian version
+
+`translate-sq.mjs` builds `mockups/sq/` from the English pages, using the texts in `sq.json`, and links the two languages to each other. Run it after every build:
+
+```
+node source/translate-sq.mjs .
+```
+
+It lists any text that has no Albanian version yet. Brand names, the email address and social network names stay as they are on purpose.
