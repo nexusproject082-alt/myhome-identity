@@ -17,7 +17,7 @@ ${infoTile(AREAS[2], 'Solar and hydropower projects in development.', true)}
 <div style="display: flex; gap: 12px; flex-wrap: wrap">${btn('Book a visit')}${btn('Directions')}</div>
 </section>
 
-<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 72px ${M}px 36px; display: flex; flex-direction: column; gap: 48px; font-size: 16px">
+<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 56px ${M}px 32px; display: flex; flex-direction: column; gap: 40px; font-size: 16px">
 ${logo(220, 'reversed')}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">${['Outdoor Living', 'Brands', 'Architects', 'Nexus platform', 'Showroom', 'About us', 'Contact'].map((i) => `<a href="#">${i}</a>`).join('')}</div>
 <div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 20px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><a href="#">SQ / EN</a></div>

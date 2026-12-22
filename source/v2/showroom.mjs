@@ -179,14 +179,14 @@ ${headerFor(current, 20, 128, false)}
 <p style="font-size: 16px; line-height: 1.5; opacity: 0.9">${text}</p>
 </div>
 </section>`;
-const footerD = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 120px 56px 48px; display: flex; flex-direction: column; gap: 120px">
+const footerD = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 80px 56px 40px; display: flex; flex-direction: column; gap: 72px">
 <div style="display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 48px; font-size: 15px">
 <div style="display: flex; flex-direction: column; gap: 28px">${logo(300, 'reversed')}<p style="color: #A9A9A4; font-size: 17px; line-height: 1.6; max-width: 360px">European design in Tirana since 1993.</p></div>
 ${[['Shop', ['Outdoor Living', 'Brands']], ['Professionals', ['Architect access', 'Nexus platform']], ['Company', ['About My Home', 'Showroom', 'Contact', 'Careers']]].map(([h, items]) => `<div style="display: flex; flex-direction: column; gap: 14px"><h3 style="font-size: 14px; font-weight: 500; color: #8A8A86">${h}</h3>${items.map((i) => `<a href="#" style="color: #EDEDEA">${i}</a>`).join('')}</div>`).join('')}
 </div>
 <div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 28px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><div style="display: flex; gap: 28px"><a href="#">SQ / EN</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Privacy</a></div></div>
 </footer>`;
-const footerM = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 72px 20px 36px; display: flex; flex-direction: column; gap: 48px; font-size: 16px">
+const footerM = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 56px 20px 32px; display: flex; flex-direction: column; gap: 40px; font-size: 16px">
 ${logo(220, 'reversed')}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">${['Outdoor Living', 'Nexus platform', 'Showroom', 'Architects', 'About us', 'Contact'].map((i) => `<a href="#">${i}</a>`).join('')}</div>
 <div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 20px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><a href="#">SQ / EN</a></div>

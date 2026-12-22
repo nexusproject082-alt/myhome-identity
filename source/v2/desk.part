@@ -23,7 +23,7 @@ ${infoTile(AREAS[2], 'Solar and hydropower projects in development across Albani
 </div>
 </section>
 
-<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 120px ${X}px 48px; display: flex; flex-direction: column; gap: 120px">
+<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 80px ${X}px 40px; display: flex; flex-direction: column; gap: 72px">
 <div style="display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 48px; font-size: 15px">
 <div style="display: flex; flex-direction: column; gap: 28px">${logo(300, 'reversed')}<p style="color: #A9A9A4; font-size: 17px; line-height: 1.6; max-width: 360px">European furniture, outdoor living and interiors in Tirana since 1993.</p></div>
 ${[['Shop', ['Outdoor Living', 'Brands']], ['Professionals', ['Architect access', 'Nexus platform']], ['Company', ['About My Home', 'Showroom', 'Contact', 'Careers']]].map(([h, items]) => `<div style="display: flex; flex-direction: column; gap: 14px"><h3 style="font-size: 14px; font-weight: 500; color: #8A8A86">${h}</h3>${items.map((i) => `<a href="#" style="color: #EDEDEA">${i}</a>`).join('')}</div>`).join('')}
