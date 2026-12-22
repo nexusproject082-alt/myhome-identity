@@ -75,11 +75,11 @@ for (const file of canvas.order) {
   const pageMatch = file.replace('.dc.html', '').match(/^(Home|Outdoor|About|Nexus|Showroom|Contact)-(Desktop|Mobile)$/);
   if (pageMatch) {
     const size = pageMatch[2];
-    body = body.replace(/<a href="#"([^>]*)>((?:Discover )?Outdoor Living)<\/a>/g, `<a href="Outdoor-${size}.html"$1>$2</a>`);
+    body = body.replace(/<a href="#"([^>]*)>((?:Discover )?Outdoor Living(?: &amp; Nexus)?)<\/a>/g, `<a href="Outdoor-${size}.html"$1>$2</a>`);
     body = body.replace(/<a href="#"([^>]*)>(About us|About My Home)<\/a>/g, `<a href="About-${size}.html"$1>$2</a>`);
-    body = body.replace(/<a href="#"([^>]*)>(Nexus|Nexus platform)<\/a>/g, `<a href="Nexus-${size}.html"$1>$2</a>`);
+    body = body.replace(/<a href="#"([^>]*)>(Nexus|Nexus platform)<\/a>/g, `<a href="Outdoor-${size}.html#nexus"$1>$2</a>`);
     body = body.replace(/<a href="#"([^>]*)>(Showroom)<\/a>/g, `<a href="Showroom-${size}.html"$1>$2</a>`);
-    body = body.replace(/<a href="#" data-to="(\w+)"/g, (m, to) => `<a href="${to}-${size}.html"`);
+    body = body.replace(/<a href="#" data-to="(\w+)"/g, (m, to) => to === 'Nexus' ? `<a href="Outdoor-${size}.html#nexus"` : `<a href="${to}-${size}.html"`);
     body = body.replace(/<a href="#"([^>]*)>(Contact|Contact us)<\/a>/g, `<a href="Contact-${size}.html"$1>$2</a>`);
     body = body.replace(/<a href="#" aria-label="My Home, home page"/g, `<a href="Home-${size}.html" aria-label="My Home, home page"`);
   }
@@ -175,8 +175,6 @@ small{display:block;margin-top:64px;color:#6A6A6A;font-size:14px}
 <a href="mockups/Outdoor-Mobile.html"><strong>Outdoor Living, mobile</strong>Phone version.</a>
 <a href="mockups/About-Desktop.html"><strong>About us page</strong>Desktop version.</a>
 <a href="mockups/About-Mobile.html"><strong>About us, mobile</strong>Phone version.</a>
-<a href="mockups/Nexus-Desktop.html"><strong>Nexus page</strong>Desktop version.</a>
-<a href="mockups/Nexus-Mobile.html"><strong>Nexus, mobile</strong>Phone version.</a>
 <a href="mockups/Showroom-Desktop.html"><strong>Showroom page</strong>Desktop version.</a>
 <a href="mockups/Showroom-Mobile.html"><strong>Showroom, mobile</strong>Phone version.</a>
 <a href="mockups/Contact-Desktop.html"><strong>Contact page</strong>Desktop version.</a>

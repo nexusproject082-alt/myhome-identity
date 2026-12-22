@@ -8,7 +8,7 @@ const root = process.argv[2] || '.';
 const dir = path.join(root, 'mockups');
 const dict = JSON.parse(fs.readFileSync(new URL('./sq.json', import.meta.url), 'utf8'));
 const attrDict = dict['@attr'];
-const PAGES = ['Home', 'Outdoor', 'About', 'Nexus', 'Showroom', 'Contact'];
+const PAGES = ['Home', 'Outdoor', 'About', 'Showroom', 'Contact'];
 const missing = new Set();
 
 const translateText = (raw) => {

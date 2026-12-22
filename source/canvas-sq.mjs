@@ -8,7 +8,7 @@ const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const dir = path.join(here, 'v2', 'canvas', 'project');
 const dict = JSON.parse(fs.readFileSync(path.join(here, 'sq.json'), 'utf8'));
 const attrDict = dict['@attr'];
-const PAGES = { Home: 'Faqja kryesore', Outdoor: 'Outdoor Living', About: 'Rreth nesh', Nexus: 'Nexus', Showroom: 'Showroom', Contact: 'Kontakt' };
+const PAGES = { Home: 'Faqja kryesore', Outdoor: 'Outdoor Living', About: 'Rreth nesh', Showroom: 'Showroom', Contact: 'Kontakt' };
 const OFFSET_X = 6600;
 const heights = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : {};
 

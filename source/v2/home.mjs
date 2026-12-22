@@ -148,7 +148,7 @@ const desktop = `
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)"></div>
 <header class="site-header" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 96px; padding: 0 ${X}px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
 <a href="#" aria-label="My Home, home page" style="display: flex"><span class="logo-light" style="display: flex">${logo(180, 'reversed')}</span><span class="logo-dark" style="display: none">${logo(180)}</span></a>
-<nav aria-label="Main" style="display: flex; gap: 40px; font-size: 15px; font-weight: 500; letter-spacing: 0.2px"><a href="#">Outdoor Living</a><a href="#">Nexus</a><a href="#">Showroom</a><a href="#">About us</a><a href="#">Contact</a></nav>
+<nav aria-label="Main" style="display: flex; gap: 40px; font-size: 15px; font-weight: 500; letter-spacing: 0.2px"><a href="#">Outdoor Living &amp; Nexus</a><a href="#">Showroom</a><a href="#">About us</a><a href="#">Contact</a></nav>
 <div style="display: flex; gap: 28px; align-items: center; font-size: 15px"><a href="#">EN</a><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a></div>
 </header>
 <div style="position: absolute; left: ${X}px; right: ${X}px; bottom: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 64px; color: #FFFFFF">
