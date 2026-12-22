@@ -156,7 +156,6 @@ const desktop = `
 <p style="font-size: 15px; letter-spacing: 0.3px; opacity: 0.85">Living room, [Brand name]</p>
 <h1 style="font-weight: 300; font-size: 84px; line-height: 1.02; letter-spacing: -3px; max-width: 900px">European design, chosen in Tirana.</h1>
 </div>
-<a href="#" style="flex: none; border: 1px solid #FFFFFF; padding: 16px 30px; font-size: 15px; font-weight: 500">Explore the collection</a>
 </div>
 </section>
 
@@ -206,7 +205,6 @@ const mobile = `
 <div style="position: absolute; left: ${M}px; right: ${M}px; bottom: 40px; display: flex; flex-direction: column; gap: 20px; color: #FFFFFF">
 <p style="font-size: 13px; opacity: 0.85">Living room, [Brand name]</p>
 <h1 style="font-weight: 300; font-size: 44px; line-height: 1.04; letter-spacing: -1.5px">European design, chosen in Tirana.</h1>
-<a href="#" style="align-self: flex-start; border: 1px solid #FFFFFF; padding: 14px 24px; font-size: 15px; font-weight: 500">Explore the collection</a>
 </div>
 </section>
 
