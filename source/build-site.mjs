@@ -60,6 +60,7 @@ addEventListener('resize',fit);fit();show(i);
 const canvas = JSON.parse(fs.readFileSync(path.join(canvasDir, 'canvas.json'), 'utf8'));
 const cards = [];
 for (const file of canvas.order) {
+  if (file.startsWith('SQ-')) continue; // Albanian boards are canvas-only; the site gets mockups/sq from translate-sq.mjs
   const raw = fs.readFileSync(path.join(canvasDir, file), 'utf8');
   const helmet = raw.match(/<helmet>([\s\S]*?)<\/helmet>/)[1];
   let body = raw.match(/<x-dc>[\s\S]*?<\/helmet>([\s\S]*?)<\/x-dc>/)[1];

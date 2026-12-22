@@ -28,4 +28,11 @@ The two numbers are the measured page heights. After changing a page, serve `sou
 node source/translate-sq.mjs .
 ```
 
-It lists any text that has no Albanian version yet. Brand names, the email address and social network names stay as they are on purpose.
+It lists any text that has no Albanian version yet.
+
+For the design canvas, `canvas-sq.mjs` writes `SQ-<Page>-<Size>.dc.html` boards next to the English ones (heights in `v2/canvas/sq-heights.json`):
+
+```
+node source/canvas-sq.mjs source/v2/canvas/sq-heights.json
+```
+
