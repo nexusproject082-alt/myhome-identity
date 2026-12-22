@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Preview</title>
+<link rel="stylesheet" href="project/deck.css">
+<style>body{margin:0;background:#888} .slot{width:1920px;height:1080px;margin:0 0 40px;position:relative;overflow:hidden} .slot>section{width:1920px;height:1080px}</style>
+</head><body><div id="root"></div>
+<script>
+(async () => {
+  const deck = await (await fetch('project/deck.json')).json();
+  for (const f of Object.values(deck.faces)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = f.href; document.head.appendChild(l); }
+  const root = document.getElementById('root');
+  for (const id of deck.order) {
+    const d = document.createElement('div'); d.className = 'slot'; d.id = 'slot-' + id;
+    d.innerHTML = await (await fetch('project/slides/' + id + '.html')).text();
+    d.querySelectorAll('aside').forEach(a => a.remove());
+    root.appendChild(d);
+  }
+  await document.fonts.ready;
+  await new Promise(r => setTimeout(r, 1500));
+  const report = [];
+  for (const d of root.children) {
+    const s = d.querySelector('section'); const sb = s.getBoundingClientRect();
+    let maxB = 0, maxR = 0;
+    s.querySelectorAll('*').forEach(e => { const b = e.getBoundingClientRect(); if (b.width && b.height) { maxB = Math.max(maxB, b.bottom - sb.top); maxR = Math.max(maxR, b.right - sb.left); } });
+    const over = [];
+    s.querySelectorAll('*').forEach(e => { if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible') over.push(e.tagName); });
+    report.push({ id: d.id.slice(5), bottom: Math.round(maxB), right: Math.round(maxR) });
+  }
+  window.REPORT = report;
+  document.title = 'done';
+})();
+</script></body></html>

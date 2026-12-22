@@ -1,0 +1,32 @@
+
+<section style="padding: 200px ${X}px; display: flex; flex-direction: column; align-items: center; gap: 48px; text-align: center">
+<p style="font-weight: 300; font-size: 48px; line-height: 1.22; letter-spacing: -1.5px; max-width: 1040px">Since 1993 we have brought Europe’s best makers to Albania. Furniture, outdoor living and complete interiors, chosen one piece at a time.</p>
+${btn('About My Home')}
+</section>
+
+<section style="padding: 0 ${X}px; display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 440px 440px; gap: 24px">
+${outdoorTile('grid-row: 1 / span 2', 48, 64)}
+${infoTile(AREAS[1], 'Residential, commercial and renovation projects, with leading design studios.')}
+${infoTile(AREAS[2], 'Solar and hydropower projects in development across Albania.')}
+</section>
+
+<section style="padding: 200px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center">
+<div class="zoom reveal" style="height: 680px; overflow: hidden; background: ${C.photo}"><img src="${VISIT[0]}" alt="${VISIT[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<h2 style="${H2}">Visit us in Tirana</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: 160px 1fr; row-gap: 20px; font-size: 18px; line-height: 1.5">
+<dt style="color: ${C.muted}">Address</dt><dd style="margin: 0">Rruga e Kavajës, Tirana</dd>
+<dt style="color: ${C.muted}">Opening hours</dt><dd style="margin: 0">Open 9:00 to 16:00</dd>
+<dt style="color: ${C.muted}">Phone</dt><dd style="margin: 0">+355 68 20 77 400</dd>
+</dl>
+<div style="display: flex; gap: 16px">${btn('Book a visit')}${btn('Get directions')}</div>
+</div>
+</section>
+
+<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 120px ${X}px 48px; display: flex; flex-direction: column; gap: 120px">
+<div style="display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 48px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 28px">${logo(300, 'reversed')}<p style="color: #A9A9A4; font-size: 17px; line-height: 1.6; max-width: 360px">European furniture, outdoor living and interiors in Tirana since 1993.</p></div>
+${[['Shop', ['Outdoor Living', 'Brands']], ['Professionals', ['Architect access', 'Nexus platform']], ['Company', ['About My Home', 'Showroom', 'Contact', 'Careers']]].map(([h, items]) => `<div style="display: flex; flex-direction: column; gap: 14px"><h3 style="font-size: 14px; font-weight: 500; color: #8A8A86">${h}</h3>${items.map((i) => `<a href="#" style="color: #EDEDEA">${i}</a>`).join('')}</div>`).join('')}
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 28px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><div style="display: flex; gap: 28px"><a href="#">SQ / EN</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Privacy</a></div></div>
+</footer>`;

@@ -1,0 +1,85 @@
+
+// ---------------- Showroom page ----------------
+const STATS = [['1,500 m²', 'of outdoor living'], ['6', 'European makers'], ['8', 'product categories'], ['1993', 'in Tirana since']];
+const SETS = [['Pergolas at work', 'Louvred and bioclimatic pergolas you can open, close and try under real light.'], ['Outdoor kitchens', 'Complete kitchens in stone, steel and wood, set up as real terraces.'], ['Lounge and dining', 'Furniture from Tribù, EMU and Gandia Blasco, arranged as complete spaces.'], ['Garden lighting', 'A lighting room with in-lite, to see each light as it works at night.']];
+const PRO = ['Project meetings with our team', 'Material and finish samples to take away', 'Visits with your clients by appointment', 'Technical files and product information'];
+
+const X = 56;
+const desktop = `
+${heroD('Showroom', pic('hallHero'), 'Opening soon', '1,500 m² of outdoor living in Tirana.', 'Complete terraces set up side by side, to see, touch and try before you choose.', '50% 60%')}
+
+<section style="padding: 160px ${X}px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+${STATS.map(([n, l]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2.5px">${n}</span><span style="font-size: 17px; color: ${C.muted}">${l}</span></div>`).join('')}
+</section>
+
+<section style="padding: 0 ${X}px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 64px"><h2 style="${H2}">What you will find</h2><p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 420px">Each category has its own space, set up as a real terrace, garden or kitchen.</p></div>
+<div style="display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 420px 420px; gap: 24px">
+<div class="reveal" style="grid-row: 1 / span 2; overflow: hidden; background: ${C.photo}"><img src="${pic('kitchen')[0]}" alt="${pic('kitchen')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="reveal" style="overflow: hidden; background: ${C.photo}"><img src="${pic('night')[0]}" alt="${pic('night')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="reveal" style="overflow: hidden; background: ${C.photo}"><img src="${pic('materials')[0]}" alt="${pic('materials')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+${SETS.map(([t, d]) => `<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 22px; font-weight: 500">${t}</h3><p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${d}</p></div>`).join('')}
+</div>
+</section>
+
+<section style="margin-top: 200px; background: ${C.ink}; color: #FFFFFF; padding: 160px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px"><h2 style="font-weight: 300; font-size: 64px; line-height: 1.04; letter-spacing: -2px">For architects and professionals</h2><p style="font-size: 18px; line-height: 1.65; color: #C9C9C4; max-width: 480px">The showroom is also a workplace: bring your project and your clients, and plan with our team.</p></div>
+<ul style="list-style: none; margin: 0; padding: 0">${PRO.map((t) => `<li style="border-top: 1px solid #333331; padding: 22px 0; font-size: 20px; font-weight: 300">${t}</li>`).join('')}</ul>
+</section>
+
+<section style="padding: 200px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<h2 style="${H2}">Plan your visit</h2>
+<p style="font-size: 20px; line-height: 1.7">Rruga e Kavajës, ish Kombinati “Misto Mame”<br>Tirana, Albania</p>
+<p style="font-size: 18px; line-height: 1.7; color: ${C.muted}">Open 9:00 to 16:00<br>+355 68 20 77 400<br>info@myhome.al</p>
+<div style="display: flex; gap: 16px">${btn('Get directions')}</div>
+<div style="height: 280px; background: ${C.alt}; display: flex; align-items: center; justify-content: center; color: ${C.muted}; font-size: 15px">Map</div>
+</div>
+<form style="background: ${C.alt}; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: start" onsubmit="return false">
+<h3 style="grid-column: 1 / -1; font-weight: 300; font-size: 36px; letter-spacing: -1px">Book a visit</h3>
+${field('Full name')}${field('Phone or email')}${field('Preferred date')}${field('Number of people')}${field('What are you planning?', true)}
+<div style="grid-column: 1 / -1">${btn('Book a visit')}</div>
+</form>
+</section>
+
+${footerD}`;
+
+const M = 20;
+const mobile = `
+${heroM('Showroom', pic('hallHero'), 'Opening soon', '1,500 m² of outdoor living in Tirana.', 'Complete terraces to see, touch and try.', '55% 50%')}
+
+<section style="padding: 88px ${M}px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 16px">
+${STATS.map(([n, l]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 300; font-size: 40px; line-height: 1; letter-spacing: -1px">${n}</span><span style="font-size: 14px; color: ${C.muted}">${l}</span></div>`).join('')}
+</section>
+
+<section style="padding: 0 ${M}px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="${MH2}">What you will find</h2>
+<div class="reveal" style="height: 440px; overflow: hidden; background: ${C.photo}"><img src="${pic('kitchen')[0]}" alt="${pic('kitchen')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="height: 200px; overflow: hidden; background: ${C.photo}"><img src="${pic('night')[0]}" alt="${pic('night')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="height: 200px; overflow: hidden; background: ${C.photo}"><img src="${pic('materials')[0]}" alt="${pic('materials')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+${SETS.map(([t, d]) => `<div style="border-top: 1px solid ${C.line}; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 18px; font-weight: 500">${t}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${d}</p></div>`).join('')}
+</section>
+
+<section style="margin-top: 96px; background: ${C.ink}; color: #FFFFFF; padding: 88px ${M}px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-weight: 300; font-size: 36px; line-height: 1.05; letter-spacing: -1px">For architects and professionals</h2>
+<ul style="list-style: none; margin: 0; padding: 0">${PRO.map((t) => `<li style="border-top: 1px solid #333331; padding: 16px 0; font-size: 16px">${t}</li>`).join('')}</ul>
+</section>
+
+<section style="padding: 96px ${M}px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="${MH2}">Plan your visit</h2>
+<p style="font-size: 17px; line-height: 1.65">Rruga e Kavajës, ish Kombinati “Misto Mame”, Tirana</p>
+<p style="font-size: 16px; line-height: 1.7; color: ${C.muted}">Open 9:00 to 16:00<br>+355 68 20 77 400<br>info@myhome.al</p>
+<div style="background: ${C.alt}; padding: 28px 20px; display: grid; grid-template-columns: 1fr; gap: 18px">
+<h3 style="font-weight: 300; font-size: 28px">Book a visit</h3>
+${field('Full name')}${field('Phone or email')}${field('Preferred date')}
+<div>${btn('Book a visit')}</div>
+</div>
+</section>
+
+${footerM}`;
+
+writePages('Showroom', 'Showroom', desktop, mobile);

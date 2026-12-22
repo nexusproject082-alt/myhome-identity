@@ -1,0 +1,94 @@
+
+// ---------------- Nexus page ----------------
+// Steps follow the Genius flowchart: access approved by My Home, project, technical review, item list for a quote.
+const STEPS = [
+  ['Request access', 'Studios and professionals apply once. Our team approves each account.'],
+  ['Build your project', 'Choose products, variants, finishes and quantities, room by room.'],
+  ['Send for review', 'Our technical team checks the project and suggests changes if needed.'],
+  ['Receive the item list', 'Get the final list of items, ready for a quote and an order.'],
+];
+const INSIDE = ['Catalogue with photos, sizes and finishes', 'Technical files, CAD and 3D models', 'Saved projects with variants and quantities', 'Project status and notifications', 'Item lists exported for quotes'];
+const AUDIENCE_N = [['Architects', 'Specify complete outdoor spaces with real products.'], ['Design studios', 'Share one project file with your whole team.'], ['Builders and developers', 'Plan quantities for many units at once.'], ['Hotels and restaurants', 'Prepare terraces and gardens with our team.']];
+const FAQ = [['Who can use Nexus?', 'Architects, studios, builders and hospitality teams, after a short approval by My Home.'], ['How much will it cost?', 'Pricing will be announced before the launch.'], ['When does it launch?', 'Nexus is in development. Sign up and we will tell you first.'], ['Which brands are included?', 'At launch, the six European makers of our Outdoor Living Center.']];
+
+const X = 56;
+const desktop = `
+${heroD('Nexus', pic('nexusHero'), 'Coming soon', 'Nexus, one place for every outdoor project.', 'Every product, finish and technical file from our European makers, for architects and studios.')}
+
+<section style="padding: 200px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<h2 style="${H2}">Made for the people who design spaces</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px">
+${AUDIENCE_N.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 22px; font-weight: 500">${t}</h3><p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${d}</p></div>`).join('')}
+</div>
+</section>
+
+<section style="background: ${C.alt}; padding: 160px ${X}px; display: flex; flex-direction: column; gap: 72px">
+<h2 style="${H2}">How it will work</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+${STEPS.map(([t, d], i) => `<li style="display: flex; flex-direction: column; gap: 16px"><span style="font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px">${i + 1}</span><h3 style="font-size: 22px; font-weight: 500; border-top: 1px solid ${C.ink}; padding-top: 20px">${t}</h3><p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${d}</p></li>`).join('')}
+</ol>
+</section>
+
+<section style="display: grid; grid-template-columns: 1fr 1fr">
+<div class="reveal" style="height: 820px; overflow: hidden; background: ${C.photo}"><img src="${pic('nexusSamples')[0]}" alt="${pic('nexusSamples')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 96px 80px; display: flex; flex-direction: column; justify-content: center; gap: 40px">
+<h2 style="${H2}">What will be inside</h2>
+<ul style="list-style: none; margin: 0; padding: 0">${INSIDE.map((t) => `<li style="border-top: 1px solid ${C.line}; padding: 20px 0; font-size: 20px; font-weight: 300">${t}</li>`).join('')}</ul>
+<p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">At launch: Renson, Pratic, Tribù, EMU, Gandia Blasco and in-lite.</p>
+</div>
+</section>
+
+<section style="background: ${C.ink}; color: #FFFFFF; padding: 160px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<div style="display: flex; flex-direction: column; gap: 24px"><h2 style="font-weight: 300; font-size: 64px; line-height: 1.04; letter-spacing: -2px">Request early access</h2><p style="font-size: 18px; line-height: 1.65; color: #C9C9C4; max-width: 460px">Leave your details and we will invite you when Nexus opens. No payment, no commitment.</p></div>
+<form style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px" onsubmit="return false">
+${['Full name', 'Studio or company', 'City', 'Email'].map((l) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A9A4">${l}<span style="display: block; height: 52px; border: 1px solid #4A4A47"></span></label>`).join('')}
+<div style="grid-column: 1 / -1; margin-top: 8px">${btn('Request access', true)}</div>
+</form>
+</section>
+
+<section style="padding: 200px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<h2 style="${H2}">Questions</h2>
+<div>${FAQ.map(([q, a]) => `<div style="border-top: 1px solid ${C.line}; padding: 28px 0; display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 22px; font-weight: 500">${q}</h3><p style="font-size: 17px; line-height: 1.6; color: ${C.muted}">${a}</p></div>`).join('')}</div>
+</section>
+
+${footerD}`;
+
+const M = 20;
+const mobile = `
+${heroM('Nexus', pic('nexusHero'), 'Coming soon', 'Nexus, one place for every outdoor project.', 'Every product, finish and technical file, for architects and studios.')}
+
+<section style="padding: 96px ${M}px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="${MH2}">Made for the people who design spaces</h2>
+${AUDIENCE_N.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 18px; font-weight: 500">${t}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${d}</p></div>`).join('')}
+</section>
+
+<section style="background: ${C.alt}; padding: 88px ${M}px; display: flex; flex-direction: column; gap: 36px">
+<h2 style="${MH2}">How it will work</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px">
+${STEPS.map(([t, d], i) => `<li style="display: grid; grid-template-columns: 48px 1fr; gap: 12px"><span style="font-weight: 300; font-size: 40px; line-height: 1">${i + 1}</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 18px; font-weight: 500">${t}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${d}</p></div></li>`).join('')}
+</ol>
+</section>
+
+<section>
+<div class="reveal" style="height: 420px; overflow: hidden; background: ${C.photo}"><img src="${pic('nexusSamples')[0]}" alt="${pic('nexusSamples')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 64px ${M}px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="${MH2}">What will be inside</h2>
+<ul style="list-style: none; margin: 0; padding: 0">${INSIDE.map((t) => `<li style="border-top: 1px solid ${C.line}; padding: 14px 0; font-size: 16px">${t}</li>`).join('')}</ul>
+</div>
+</section>
+
+<section style="background: ${C.ink}; color: #FFFFFF; padding: 88px ${M}px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-weight: 300; font-size: 38px; line-height: 1.05; letter-spacing: -1.2px">Request early access</h2>
+<p style="font-size: 16px; line-height: 1.6; color: #C9C9C4">We will invite you when Nexus opens.</p>
+${['Full name', 'Studio or company', 'Email'].map((l) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A9A4">${l}<span style="display: block; height: 48px; border: 1px solid #4A4A47"></span></label>`).join('')}
+<div>${btn('Request access', true)}</div>
+</section>
+
+<section style="padding: 96px ${M}px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="${MH2}; margin-bottom: 16px">Questions</h2>
+${FAQ.map(([q, a]) => `<div style="border-top: 1px solid ${C.line}; padding: 20px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 18px; font-weight: 500">${q}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${a}</p></div>`).join('')}
+</section>
+
+${footerM}`;
+
+writePages('Nexus', 'Nexus', desktop, mobile);

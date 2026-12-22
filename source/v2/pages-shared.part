@@ -1,0 +1,57 @@
+
+// ---------------- Shared parts for the inner pages ----------------
+const IMGBASE = 'https://nexusproject082-alt.github.io/myhome-identity/img/';
+// Nano Banana images (AI-generated, for presentation only).
+const PIC = {
+  nexusHero: ['nexus-studio.jpg', 'Architecture studio table with plans and material samples'],
+  nexusSamples: ['nexus-samples.jpg', 'Outdoor material samples: aluminium, wood, fabric and stone'],
+  hallHero: ['showroom-hall.jpg', 'Outdoor-living showroom hall with complete terraces set up side by side'],
+  kitchen: ['showroom-kitchen.jpg', 'Outdoor kitchen set in the showroom'],
+  materials: ['showroom-materials.jpg', 'Material library with fabrics, wood and stone samples'],
+  night: ['showroom-night.jpg', 'Garden lighting set in the showroom at night'],
+};
+const pic = (k) => [IMGBASE + PIC[k][0], PIC[k][1]];
+const headerFor = (current, pad, w, desktopNav) => `<header class="site-header" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: ${desktopNav ? 96 : 64}px; padding: 0 ${pad}px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
+<a href="#" aria-label="My Home, home page" style="display: flex"><span class="logo-light" style="display: flex">${logo(w, 'reversed')}</span><span class="logo-dark" style="display: none">${logo(w)}</span></a>
+${desktopNav ? `<nav aria-label="Main" style="display: flex; gap: 40px; font-size: 15px; font-weight: 500; letter-spacing: 0.2px">${['Outdoor Living', 'Nexus', 'Showroom', 'About us', 'Contact'].map((t) => t === current ? `<a href="#" aria-current="page" style="border-bottom: 1px solid currentColor; padding-bottom: 4px">${t}</a>` : `<a href="#">${t}</a>`).join('')}</nav>
+<div style="display: flex; gap: 28px; align-items: center; font-size: 15px"><a href="#">EN</a><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a></div>` : `<div style="display: flex; gap: 20px; align-items: center"><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a><a href="#" aria-label="Open menu">${icon.menu}</a></div>`}
+</header>`;
+const heroD = (current, img, kicker, title, text, pos = '50% 50%') => `<section style="position: relative; height: 900px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${img[0]}" alt="${img[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${pos}">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.72) 100%)"></div>
+${headerFor(current, 56, 180, true)}
+<div style="position: absolute; left: 56px; right: 56px; bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; gap: 10px; font-size: 14px"><span style="border: 1px solid rgba(255,255,255,0.7); padding: 6px 12px">${kicker}</span></div>
+<h1 style="font-weight: 300; font-size: 96px; line-height: 1; letter-spacing: -3.5px; max-width: 1100px">${title}</h1>
+<p style="font-size: 20px; line-height: 1.5; opacity: 0.9; max-width: 640px">${text}</p>
+</div>
+</section>`;
+const heroM = (current, img, kicker, title, text, pos = '50% 50%') => `<section style="position: relative; height: 700px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${img[0]}" alt="${img[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${pos}">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.75) 100%)"></div>
+${headerFor(current, 20, 128, false)}
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px"><span style="border: 1px solid rgba(255,255,255,0.7); padding: 5px 10px">${kicker}</span></div>
+<h1 style="font-weight: 300; font-size: 44px; line-height: 1.04; letter-spacing: -1.4px">${title}</h1>
+<p style="font-size: 16px; line-height: 1.5; opacity: 0.9">${text}</p>
+</div>
+</section>`;
+const footerD = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 120px 56px 48px; display: flex; flex-direction: column; gap: 120px">
+<div style="display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 48px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 28px">${logo(300, 'reversed')}<p style="color: #A9A9A4; font-size: 17px; line-height: 1.6; max-width: 360px">European design in Tirana since 1993.</p></div>
+${[['Shop', ['Outdoor Living', 'Brands']], ['Professionals', ['Architect access', 'Nexus platform']], ['Company', ['About My Home', 'Showroom', 'Contact', 'Careers']]].map(([h, items]) => `<div style="display: flex; flex-direction: column; gap: 14px"><h3 style="font-size: 14px; font-weight: 500; color: #8A8A86">${h}</h3>${items.map((i) => `<a href="#" style="color: #EDEDEA">${i}</a>`).join('')}</div>`).join('')}
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 28px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><div style="display: flex; gap: 28px"><a href="#">SQ / EN</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Privacy</a></div></div>
+</footer>`;
+const footerM = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 72px 20px 36px; display: flex; flex-direction: column; gap: 48px; font-size: 16px">
+${logo(220, 'reversed')}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">${['Outdoor Living', 'Nexus platform', 'Showroom', 'Architects', 'About us', 'Contact'].map((i) => `<a href="#">${i}</a>`).join('')}</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 20px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><a href="#">SQ / EN</a></div>
+</footer>`;
+const field = (label, w) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: ${C.muted}${w ? '; grid-column: 1 / -1' : ''}">${label}<span style="display: block; height: 52px; border: 1px solid ${C.line}; background: #FFFFFF"></span></label>`;
+const writePages = (name, title, desktop, mobile) => {
+  const [dh, mh] = process.argv.slice(2).map(Number);
+  fs.writeFileSync(path.join(canvasDir, name + '-Desktop.dc.html'), page(title + ' — Gallery, desktop', 1440, dh || 8000, desktop));
+  fs.writeFileSync(path.join(canvasDir, name + '-Mobile.dc.html'), page(title + ' — Gallery, mobile', 390, mh || 8000, mobile));
+  console.log('written', name, dh || 8000, mh || 8000);
+};

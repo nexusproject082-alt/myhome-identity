@@ -1,0 +1,5 @@
+
+const [dh, mh] = process.argv.slice(2).map(Number);
+fs.writeFileSync(path.join(canvasDir, 'Home-Desktop.dc.html'), page('Home page — Gallery, desktop', 1440, dh || 5200, desktop));
+fs.writeFileSync(path.join(canvasDir, 'Home-Mobile.dc.html'), page('Home page — Gallery, mobile', 390, mh || 6000, mobile));
+console.log('written', dh || 5200, mh || 6000);

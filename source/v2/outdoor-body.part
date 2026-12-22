@@ -1,0 +1,165 @@
+
+// ---------------- Outdoor Living page ----------------
+// Partner facts come from public sources (company sites, Architonic, ArchiExpo), checked on 2026-12-22.
+// Logos are linked from each brand's own website; Pratic and Tribù are set as text until official files are supplied.
+const PARTNERS = [
+  { n: 'Renson', cat: 'Pergolas', where: 'Belgium', logo: 'https://renson-co-prd-kentico-website-live-cdnep.azureedge.net/getmedia/91efe835-be92-4964-a7df-eca6376470d2/logo-renson-23.svg?ext=.svg', d: 'Louvred pergolas such as Camargue and Algarve, with motorised louvres that manage sun, air and rain.' },
+  { n: 'Pratic', cat: 'Pergolas', where: 'Italy, since 1960', mark: 'font-weight: 600; letter-spacing: 1px', d: 'Bioclimatic pergolas and awnings designed and made in Fagagna, Italy, with adjustable aluminium blades.' },
+  { n: 'Tribù', cat: 'Outdoor furniture', where: 'Belgium, since the 1960s', mark: 'font-weight: 500; letter-spacing: 6px; text-transform: uppercase', d: 'A Belgian family company designing timeless outdoor furniture, sold in more than 60 countries.' },
+  { n: 'EMU', cat: 'Outdoor furniture', where: 'Italy, since 1951', logo: 'https://www.emu.it/wp-content/uploads/2026/12/logo-emu-dark-scaled.png', d: 'Metal outdoor furniture made in Marsciano, Umbria, from iconic chairs to complete terraces.' },
+  { n: 'Gandia Blasco', cat: 'Outdoor furniture', where: 'Spain, since 1941', logo: 'https://www.gandiablasco.com/wp-content/themes/gandiablasco/assets/logotipo-marca-gandiablasco-gris-oscuro.svg', d: 'Mediterranean outdoor furniture, rugs and modular outdoor spaces from Ontinyent, Valencia.' },
+  { n: 'in-lite', cat: 'Lighting', where: 'Netherlands, since 1999', logo: 'https://cdn.in-lite.com/logo/logo-in-lite-dark.svg', d: 'Safe 12-volt LED garden lighting: spots, wall lights, bollards and ground lights, with app control.' },
+];
+const partnerLogo = (p, h) => p.logo
+  ? `<img src="${p.logo}" alt="${p.n} logo" style="height: ${h}px; max-width: 70%; object-fit: contain; filter: grayscale(1)">`
+  : `<span style="font-size: ${Math.round(h * 0.9)}px; line-height: 1; color: ${C.ink}; ${p.mark}">${p.n}</span>`;
+const CATS = ['Pergolas', 'Outdoor kitchens', 'Outdoor furniture', 'Decking', 'Shading systems', 'Lighting', 'Heating', 'Accessories'];
+const AUDIENCE = ['Architects', 'Builders and developers', 'Hotels and resorts', 'Restaurants', 'Private villas', 'Premium residential projects'];
+const SERVICES = [['Showroom', 'Complete terraces installed by category, to see and touch before you choose.'], ['Project advice', 'Help choosing the right system and finishes for each space.'], ['Local sales support', 'One team in Tirana for quotes, orders and delivery.'], ['Installation coordination', 'We coordinate installation on site with the makers’ standards.'], ['After-sales service', 'Support and spare parts after the project is finished.']];
+const OUT_HERO = ['https://nexusproject082-alt.github.io/myhome-identity/img/outdoor-pergola.jpg', 'Terrace with an anthracite louvred pergola, outdoor kitchen and lounge at sunset'];
+
+const headerBar = (pad, w, desktopNav) => `<header class="site-header" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: ${desktopNav ? 96 : 64}px; padding: 0 ${pad}px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
+<a href="#" aria-label="My Home, home page" style="display: flex"><span class="logo-light" style="display: flex">${logo(w, 'reversed')}</span><span class="logo-dark" style="display: none">${logo(w)}</span></a>
+${desktopNav ? `<nav aria-label="Main" style="display: flex; gap: 40px; font-size: 15px; font-weight: 500; letter-spacing: 0.2px"><a href="#" aria-current="page" style="border-bottom: 1px solid currentColor; padding-bottom: 4px">Outdoor Living</a><a href="#">Nexus</a><a href="#">Showroom</a><a href="#">About us</a><a href="#">Contact</a></nav>
+<div style="display: flex; gap: 28px; align-items: center; font-size: 15px"><a href="#">EN</a><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a></div>` : `<div style="display: flex; gap: 20px; align-items: center"><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a><a href="#" aria-label="Open menu">${icon.menu}</a></div>`}
+</header>`;
+const tag = (t) => `<span style="border: 1px solid rgba(255,255,255,0.7); padding: 6px 12px">${t}</span>`;
+
+const X = 56;
+const desktop = `
+<section style="position: relative; height: 900px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${OUT_HERO[0]}" alt="${OUT_HERO[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%)"></div>
+${headerBar(X, 180, true)}
+<div style="position: absolute; left: ${X}px; right: ${X}px; bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; gap: 10px; font-size: 14px">${tag('New 1,500 m² showroom')}${tag('Opening soon in Tirana')}</div>
+<h1 style="font-weight: 300; font-size: 96px; line-height: 1; letter-spacing: -3.5px">Outdoor Living Center</h1>
+<p style="font-size: 20px; line-height: 1.5; opacity: 0.9; max-width: 640px">Selected European makers of pergolas, outdoor kitchens, furniture and lighting, shown together in one showroom in Tirana.</p>
+</div>
+</section>
+
+<section style="padding: 200px ${X}px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center">
+<p style="font-weight: 300; font-size: 48px; line-height: 1.22; letter-spacing: -1.5px; max-width: 1080px">We are bringing Europe’s best outdoor brands to Albania, one maker per category, so every terrace can be planned as one complete project.</p>
+<p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 620px">A reference point for architects, builders, hotels, restaurants and private villas.</p>
+</section>
+
+<section style="padding: 0 ${X}px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 64px"><h2 style="${H2}">The makers we represent</h2><p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 420px">Each brand was chosen for its category, without overlap, to build one complete outdoor offer.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+${PARTNERS.map((p) => `<article style="border: 1px solid ${C.line}; display: flex; flex-direction: column">
+<div style="height: 200px; background: ${C.alt}; display: flex; align-items: center; justify-content: center">${partnerLogo(p, 44)}</div>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 14px; color: ${C.muted}">${p.cat}, ${p.where}</p>
+<h3 style="font-weight: 300; font-size: 34px; letter-spacing: -1px; line-height: 1.05">${p.n}</h3>
+<p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${p.d}</p>
+</div>
+</article>`).join('\n')}
+</div>
+</section>
+
+<section style="margin-top: 200px; display: grid; grid-template-columns: 1fr 1fr">
+<div class="reveal" style="height: 820px; overflow: hidden; background: ${C.photo}"><img src="${IMG.feature[0]}" alt="${IMG.feature[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="background: ${C.alt}; padding: 96px 80px; display: flex; flex-direction: column; justify-content: center; gap: 40px">
+<h2 style="${H2}">Everything for the outdoors</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px">
+${CATS.map((c) => `<li style="border-top: 1px solid ${C.line}; padding: 18px 0; font-size: 20px; font-weight: 300">${c}</li>`).join('')}
+</ul>
+</div>
+</section>
+
+<section style="padding: 200px ${X}px 0; display: flex; flex-direction: column; gap: 64px">
+<h2 style="${H2}; text-align: center">From the first idea to after-sales</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px">
+${SERVICES.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 24px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 20px; font-weight: 500">${t}</h3><p style="font-size: 15px; line-height: 1.6; color: ${C.muted}">${d}</p></div>`).join('')}
+</div>
+</section>
+
+<section style="margin-top: 200px; background: ${C.ink}; color: #FFFFFF; padding: 160px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="font-size: 15px; color: #A9A9A4">Coming soon</p>
+<h2 style="font-weight: 300; font-size: 72px; line-height: 1.02; letter-spacing: -2.5px">Nexus, our platform for outdoor projects</h2>
+<p style="font-size: 18px; line-height: 1.65; color: #C9C9C4; max-width: 520px">Architects and studios will find every product, finish and technical file in one place, prepare a project and send it to our team for review.</p>
+<div style="margin-top: 8px">${btn('Be the first to know', true)}</div>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+${['Catalogue with photos, sizes and technical files', 'Projects with items, variants and quantities', 'Technical review by our team', 'Item lists exported for quotes'].map((t) => `<li style="border-top: 1px solid #333331; padding: 22px 0; font-size: 20px; font-weight: 300">${t}</li>`).join('')}
+</ul>
+</section>
+
+<section style="padding: 200px ${X}px; display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center">
+<h2 style="${H2}">Let’s work together</h2>
+<p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 640px">We welcome European makers, architects, builders, hotels, restaurants, developers and investors interested in the Outdoor Living Center Tirana.</p>
+<p style="font-size: 22px; line-height: 1.7">info@myhome.al<br>+355 68 20 77 400</p>
+<div style="display: flex; gap: 16px">${btn('Contact us')}${btn('Plan your visit')}</div>
+</section>
+
+<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 120px ${X}px 48px; display: flex; flex-direction: column; gap: 120px">
+<div style="display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 48px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 28px">${logo(300, 'reversed')}<p style="color: #A9A9A4; font-size: 17px; line-height: 1.6; max-width: 360px">European design in Tirana since 1993.</p></div>
+${[['Outdoor Living', ['Pergolas', 'Outdoor furniture', 'Lighting']], ['Professionals', ['Architect access', 'Nexus platform']], ['Company', ['About My Home', 'Showroom', 'Contact', 'Careers']]].map(([h, items]) => `<div style="display: flex; flex-direction: column; gap: 14px"><h3 style="font-size: 14px; font-weight: 500; color: #8A8A86">${h}</h3>${items.map((i) => `<a href="#" style="color: #EDEDEA">${i}</a>`).join('')}</div>`).join('')}
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 28px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><div style="display: flex; gap: 28px"><a href="#">SQ / EN</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Privacy</a></div></div>
+</footer>`;
+
+const M = 20;
+const mobile = `
+<section style="position: relative; height: 720px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${OUT_HERO[0]}" alt="${OUT_HERO[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.7) 100%)"></div>
+${headerBar(M, 128, false)}
+<div style="position: absolute; left: ${M}px; right: ${M}px; bottom: 40px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px">${tag('New 1,500 m² showroom')}${tag('Opening soon')}</div>
+<h1 style="font-weight: 300; font-size: 46px; line-height: 1.02; letter-spacing: -1.5px">Outdoor Living Center</h1>
+<p style="font-size: 16px; line-height: 1.5; opacity: 0.9">European pergolas, outdoor kitchens, furniture and lighting in one showroom in Tirana.</p>
+</div>
+</section>
+
+<section style="padding: 96px ${M}px; text-align: center">
+<p style="font-weight: 300; font-size: 27px; line-height: 1.3; letter-spacing: -0.6px">Europe’s best outdoor brands, one maker per category, for complete terraces.</p>
+</section>
+
+<section style="padding: 0 ${M}px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="${MH2}">The makers we represent</h2>
+${PARTNERS.map((p) => `<article style="border: 1px solid ${C.line}">
+<div style="height: 140px; background: ${C.alt}; display: flex; align-items: center; justify-content: center">${partnerLogo(p, 34)}</div>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; color: ${C.muted}">${p.cat}, ${p.where}</p><h3 style="font-weight: 300; font-size: 28px; letter-spacing: -0.8px">${p.n}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${p.d}</p></div>
+</article>`).join('\n')}
+</section>
+
+<section style="margin-top: 112px">
+<div class="reveal" style="height: 420px; overflow: hidden; background: ${C.photo}"><img src="${IMG.feature[0]}" alt="${IMG.feature[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="background: ${C.alt}; padding: 56px ${M}px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="${MH2}">Everything for the outdoors</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px">${CATS.map((c) => `<li style="border-top: 1px solid ${C.line}; padding: 14px 0; font-size: 16px">${c}</li>`).join('')}</ul>
+</div>
+</section>
+
+<section style="padding: 112px ${M}px 0; display: flex; flex-direction: column; gap: 32px">
+<h2 style="${MH2}">From the first idea to after-sales</h2>
+${SERVICES.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 18px; font-weight: 500">${t}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${d}</p></div>`).join('')}
+</section>
+
+<section style="margin-top: 112px; background: ${C.ink}; color: #FFFFFF; padding: 96px ${M}px; display: flex; flex-direction: column; gap: 24px">
+<p style="font-size: 14px; color: #A9A9A4">Coming soon</p>
+<h2 style="font-weight: 300; font-size: 38px; line-height: 1.05; letter-spacing: -1.2px">Nexus, our platform for outdoor projects</h2>
+<p style="font-size: 16px; line-height: 1.6; color: #C9C9C4">Every product, finish and technical file in one place, for architects and studios.</p>
+<div>${btn('Be the first to know', true)}</div>
+</section>
+
+<section style="padding: 112px ${M}px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="${MH2}">Let’s work together</h2>
+<p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">For European makers, architects, builders, hotels, restaurants and investors.</p>
+<p style="font-size: 18px; line-height: 1.7">info@myhome.al<br>+355 68 20 77 400</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">${btn('Contact us')}${btn('Plan your visit')}</div>
+</section>
+
+<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 72px ${M}px 36px; display: flex; flex-direction: column; gap: 48px; font-size: 16px">
+${logo(220, 'reversed')}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">${['Outdoor Living', 'Nexus platform', 'Showroom', 'Architects', 'About us', 'Contact'].map((i) => `<a href="#">${i}</a>`).join('')}</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 20px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><a href="#">SQ / EN</a></div>
+</footer>`;
+
+const [dh, mh] = process.argv.slice(2).map(Number);
+fs.writeFileSync(path.join(canvasDir, 'Outdoor-Desktop.dc.html'), page('Outdoor Living — Gallery, desktop', 1440, dh || 8000, desktop));
+fs.writeFileSync(path.join(canvasDir, 'Outdoor-Mobile.dc.html'), page('Outdoor Living — Gallery, mobile', 390, mh || 8000, mobile));
+console.log('written', dh || 8000, mh || 8000);

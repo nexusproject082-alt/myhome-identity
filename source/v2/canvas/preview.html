@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Preview</title>
+<style>body{margin:0;background:#888}.slot{width:1440px;margin:0 0 40px;position:relative}</style>
+</head><body><div id="root"></div>
+<script>
+(async () => {
+  const c = await (await fetch('project/canvas.json')).json();
+  const root = document.getElementById('root');
+  for (const f of c.order) {
+    const html = await (await fetch('project/' + f)).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const helmet = doc.querySelector('helmet');
+    helmet.querySelectorAll('link').forEach(l => document.head.appendChild(l.cloneNode()));
+    const d = document.createElement('div'); d.className = 'slot'; d.id = 'slot-' + f.split('.')[0];
+    const shadow = d.attachShadow({ mode: 'open' });
+    helmet.querySelectorAll('style,link').forEach(s => shadow.appendChild(s.cloneNode(true)));
+    shadow.appendChild(doc.querySelector('x-dc > div').cloneNode(true));
+    root.appendChild(d);
+  }
+  await document.fonts.ready;
+  await new Promise(r => setTimeout(r, 1500));
+  window.REPORT = [...root.children].map(d => { const b = d.shadowRoot.querySelector('div'); return { id: d.id.slice(5), h: b.clientHeight, sh: b.scrollHeight, sw: b.scrollWidth }; });
+  document.title = 'done';
+})();
+</script></body></html>

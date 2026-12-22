@@ -1,0 +1,294 @@
+// Generates the Nexus page layout (desktop and mobile) as canvas artboards.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
+const canvasDir = path.join(root, 'canvas', 'project');
+const logoDir = path.join(root, 'logo');
+const svg = (file, w, label) => {
+  const raw = fs.readFileSync(path.join(logoDir, file), 'utf8');
+  const [, vw, vh] = raw.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const h = Math.round(w * vh / vw);
+  return raw.replace(/ xmlns="[^"]*"/, '').replace(/width="\d+" height="\d+"/, `width="${w}" height="${h}"`).replace(/aria-label="[^"]*"/, `aria-label="${label}"`);
+};
+const logo = (w, v = 'primary') => svg(`myhome-logo-${v}.svg`, w, 'My Home');
+
+const C = { bg: '#FFFFFF', alt: '#F3F3F1', ink: '#141414', muted: '#5E5E5B', line: '#DEDEDA', photo: '#E6E6E2', photoText: '#6B6B67' };
+// Example photos from Unsplash (free licence), for visualisation only.
+const U = (id) => `https://images.unsplash.com/photo-${id}?w=1600&q=75&auto=format&fit=crop`;
+const IMG = {
+  hero: [U('1762608675427-09ac2dbd1540'), 'Terrace with pergola and outdoor sofas'],
+  Interiors: [U('1724582586529-62622e50c0b3'), 'Living room with large windows'],
+  'Outdoor Living': [U('1762117360871-f11fbad00ee1'), 'Outdoor kitchen under a pergola by a pool'],
+  Projects: [U('1758448500688-3ababa93fd67'), 'Hotel lobby in wood and marble'],
+  feature: ['https://nexusproject082-alt.github.io/myhome-identity/img/outdoor-pergola-vertical.jpg', 'Terrace with an anthracite louvred pergola, outdoor kitchen and lounge at sunset'],
+  project: [[U('1757924461488-ef9ad0670978'), 'Villa living room'], [U('1758193783649-13371d7fb8dd'), 'Hotel lobby']],
+};
+const LABEL_KEY = {
+  'Hero photo: the Outdoor Living showroom, natural light, full width': 'hero',
+  'Hero photo: Outdoor Living showroom': 'hero',
+  'Outdoor Living showroom: pergola and outdoor kitchen': 'feature',
+  'Outdoor Living showroom': 'feature',
+};
+const HERO = ['https://nexusproject082-alt.github.io/myhome-identity/img/hero-living-room.jpg', 'Cognac leather sofa in a dark oak living room with a view of green hills'];
+let projectIdx = 0;
+const photo = (style, label) => {
+  let img = label === 'Project photo' ? IMG.project[projectIdx++ % 2] : IMG[LABEL_KEY[label] || label];
+  if (img) return `<div data-picture-slot style="background: ${C.photo}; overflow: hidden; ${style}"><img src="${img[0]}" alt="${img[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>`;
+  return `<div data-picture-slot style="background: ${C.photo}; display: flex; align-items: center; justify-content: center; color: ${C.photoText}; font-size: 13px; text-align: center; padding: 12px; box-sizing: border-box; ${style}">${label}</div>`;
+};
+const link = (t, strong = true) => `<a href="#" style="align-self: flex-start; font-size: 16px; font-weight: ${strong ? 600 : 500}; padding-bottom: 4px; border-bottom: 1px solid ${strong ? C.ink : C.line}">${t}</a>`;
+const brands = ['[BRAND 1]', '[BRAND 2]', '[BRAND 3]', '[BRAND 4]', '[BRAND 5]', '[BRAND 6]', '[BRAND 7]', '[BRAND 8]'];
+const icon = {
+  search: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>',
+  heart: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17s-7-4.3-7-9.2A3.8 3.8 0 0 1 10 5.6a3.8 3.8 0 0 1 7 2.2C17 12.7 10 17 10 17z"/></svg>',
+  menu: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
+};
+
+function page(title, width, height, body) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${title}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.7}
+h1,h2,h3,p{margin:0}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-img{animation:slowzoom 24s ease-out forwards}
+.zoom img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.zoom:hover img{transform:scale(1.05)}a.zoom:hover,a.btn:hover{opacity:1}.btn{transition:background .3s,color .3s}.btn:hover{background:#141414;color:#fff!important}.brand{transition:color .3s}.brand:hover{color:#141414!important;opacity:1}
+.js-reveal .reveal{opacity:0;transition:opacity 1.4s ease}.js-reveal .reveal.in{opacity:1}
+@media (prefers-reduced-motion: reduce){.hero-img{animation:none}.zoom img{transition:none}.js-reveal .reveal{opacity:1}}
+</style>
+</helmet>
+<div style="width: ${width}px; height: ${height}px; box-sizing: border-box; background: ${C.bg}; font-family: 'Archivo', Arial, sans-serif; color: ${C.ink}; display: flex; flex-direction: column; overflow: hidden">
+${body.trim()}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${width},"height":${height}}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
+`;
+}
+
+// ---------------- Desktop (1440) ----------------
+
+// Business areas taken from myhome.al (Outdoor Living, Construction, Energy).
+const AREAS = [
+  { t: 'Outdoor Living Center', tag: 'Opening soon in Tirana', img: [U('1762117361035-5cd4f9c24795'), 'Outdoor kitchen with island and bar stools'],
+    d: 'A new showroom for European outdoor brands: pergolas, outdoor kitchens, furniture, decking, shading, lighting and heating.',
+    list: ['Project advice', 'Installation coordination', 'After-sales service'], cta: 'Discover Outdoor Living' },
+  { t: 'Construction', tag: 'Homes, hotels and offices', img: ['https://nexusproject082-alt.github.io/myhome-identity/img/construction-building.jpg', 'New white residential building with glass balconies and oak soffits'],
+    d: 'With leading design studios we plan and build residential neighbourhoods, urban buildings and tourism projects.',
+    list: ['Residential buildings', 'Renovations', 'Commercial buildings'], cta: 'See construction' },
+  { t: 'Renewable energy', tag: 'Projects in development', img: ['https://nexusproject082-alt.github.io/myhome-identity/img/energy-solar-park.jpg', 'Solar park on a hillside with green mountains'],
+    d: 'Albania is rich in sun and water. We are developing projects for clean electricity, with licensed studies and strong partners.',
+    list: ['Solar power', 'Hydropower', 'Partnerships'], cta: 'About our energy projects' },
+];
+const areaImg = (a, h) => `<div style="height: ${h}px; overflow: hidden; background: ${C.photo}"><img src="${a.img[0]}" alt="${a.img[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>`;
+const areaList = (a, fs) => `<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid ${C.line}">${a.list.map((x) => `<li style="padding: 12px 0; border-bottom: 1px solid ${C.line}; font-size: ${fs}px">${x}</li>`).join('')}</ul>`;
+
+// Premium system shared by every section: thin large headings, outlined buttons, photo tiles with text on the image.
+const H2 = 'font-weight: 300; font-size: 64px; line-height: 1.05; letter-spacing: -2.2px';
+const btn = (t, light = false) => `<a href="#" class="btn" style="display: inline-block; border: 1px solid ${light ? '#FFFFFF' : C.ink}; color: ${light ? '#FFFFFF' : C.ink}; padding: 16px 30px; font-size: 15px; font-weight: 500; white-space: nowrap">${t}</a>`;
+const tile = (t, d, style, key, img) => {
+  const im = img || IMG[key];
+  return `<a href="#" class="zoom reveal" style="position: relative; display: block; overflow: hidden; background: ${C.photo}; color: #FFFFFF; ${style}">
+<img src="${im[0]}" alt="${im[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)"></div>
+<div style="position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; flex-direction: column; gap: 6px"><h2 style="font-weight: 300; font-size: 40px; letter-spacing: -1.2px; line-height: 1.05">${t}</h2><p style="font-size: 15px; opacity: 0.85">${d}</p></div>
+</a>`;
+};
+// Placeholder brand marks: invented names, to be replaced with the real brand logos.
+const BRANDS = [['Nordvik', 'font-weight: 600; letter-spacing: 4px'], ['Vetro Lino', "font-family: Georgia, serif; font-style: italic"], ['OAK & FOLD', 'font-weight: 500; letter-spacing: 2px'], ['marrà', 'font-weight: 300; font-size: 34px'], ['Solenne', "font-family: Georgia, serif; letter-spacing: 1px"], ['KALDA', 'font-weight: 600; letter-spacing: 8px'], ['ferro nove', 'font-weight: 400; letter-spacing: -1px'], ['Lumo', "font-family: Georgia, serif; font-weight: 700"]];
+const brandMark = ([n, s]) => `<li><a href="#" class="brand" style="font-size: 26px; color: #9A9A96; ${s}">${n}</a></li>`;
+const VISIT = ['https://nexusproject082-alt.github.io/myhome-identity/img/showroom-dining.jpg', 'Showroom with an oak dining table, black chairs and a linen pendant lamp'];
+const MH2 = 'font-weight: 300; font-size: 38px; line-height: 1.05; letter-spacing: -1.2px';
+const mtile = (t, d, style, im) => tile(t, d, style, null, im).replace('left: 32px; right: 32px; bottom: 28px', 'left: 20px; right: 20px; bottom: 20px').replace('font-size: 40px', 'font-size: 30px');
+// Outdoor Living feature tile: the only clickable area tile; carries the showroom and Nexus news.
+const outdoorTile = (style, pad, h) => `<div class="zoom reveal" style="position: relative; overflow: hidden; background: #2A2723; color: #FFFFFF; ${style}">
+<img src="${IMG.feature[0]}" alt="${IMG.feature[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.72) 100%)"></div>
+<a href="#" data-to="Outdoor" aria-label="Discover Outdoor Living" style="position: absolute; inset: 0; z-index: 1"></a>
+<div style="position: absolute; z-index: 2; pointer-events: none; left: ${pad}px; right: ${pad}px; bottom: ${pad}px; display: flex; flex-direction: column; gap: ${pad > 30 ? 20 : 14}px">
+<div style="display: flex; gap: 10px; flex-wrap: wrap; font-size: ${pad > 30 ? 14 : 12}px">
+<a href="#" data-to="Showroom" style="pointer-events: auto; border: 1px solid rgba(255,255,255,0.7); padding: 6px 12px">New 1,500 m² showroom</a>
+<a href="#" data-to="Nexus" style="pointer-events: auto; border: 1px solid rgba(255,255,255,0.7); padding: 6px 12px">Nexus platform, coming soon</a>
+</div>
+<h2 style="font-weight: 300; font-size: ${h}px; letter-spacing: ${-h / 28}px; line-height: 1">Outdoor Living</h2>
+<p style="font-size: ${pad > 30 ? 18 : 15}px; line-height: 1.55; opacity: 0.9; max-width: 620px">Pergolas, outdoor kitchens, furniture, decking, shading, lighting and heating from European makers. With project advice, installation coordination and after-sales service.</p>
+<div style="margin-top: 8px; pointer-events: auto">${btn('Discover Outdoor Living', true)}</div>
+</div>
+</div>`;
+// Construction and energy: information only, no link.
+const infoTile = (a, d, small = false) => `<div style="position: relative; overflow: hidden; background: ${C.photo}; color: #FFFFFF; ${small ? 'height: 300px' : ''}">
+<img src="${a.img[0]}" alt="${a.img[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.65) 100%)"></div>
+<div style="position: absolute; left: ${small ? 20 : 32}px; right: ${small ? 20 : 32}px; bottom: ${small ? 20 : 28}px; display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: ${small ? 12 : 14}px; opacity: 0.85">${a.tag}</p>
+<h2 style="font-weight: 300; font-size: ${small ? 30 : 40}px; letter-spacing: -1.2px; line-height: 1.05">${a.t}</h2>
+<p style="font-size: ${small ? 14 : 15}px; line-height: 1.5; opacity: 0.85">${d}</p>
+</div>
+</div>`;
+
+// ---------------- Shared parts for the inner pages ----------------
+const IMGBASE = 'https://nexusproject082-alt.github.io/myhome-identity/img/';
+// Nano Banana images (AI-generated, for presentation only).
+const PIC = {
+  nexusHero: ['nexus-studio.jpg', 'Architecture studio table with plans and material samples'],
+  nexusSamples: ['nexus-samples.jpg', 'Outdoor material samples: aluminium, wood, fabric and stone'],
+  hallHero: ['showroom-hall.jpg', 'Outdoor-living showroom hall with complete terraces set up side by side'],
+  kitchen: ['showroom-kitchen.jpg', 'Outdoor kitchen set in the showroom'],
+  materials: ['showroom-materials.jpg', 'Material library with fabrics, wood and stone samples'],
+  night: ['showroom-night.jpg', 'Garden lighting set in the showroom at night'],
+};
+const pic = (k) => [IMGBASE + PIC[k][0], PIC[k][1]];
+const headerFor = (current, pad, w, desktopNav) => `<header class="site-header" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: ${desktopNav ? 96 : 64}px; padding: 0 ${pad}px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
+<a href="#" aria-label="My Home, home page" style="display: flex"><span class="logo-light" style="display: flex">${logo(w, 'reversed')}</span><span class="logo-dark" style="display: none">${logo(w)}</span></a>
+${desktopNav ? `<nav aria-label="Main" style="display: flex; gap: 40px; font-size: 15px; font-weight: 500; letter-spacing: 0.2px">${['Outdoor Living', 'Nexus', 'Showroom', 'About us', 'Contact'].map((t) => t === current ? `<a href="#" aria-current="page" style="border-bottom: 1px solid currentColor; padding-bottom: 4px">${t}</a>` : `<a href="#">${t}</a>`).join('')}</nav>
+<div style="display: flex; gap: 28px; align-items: center; font-size: 15px"><a href="#">EN</a><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a></div>` : `<div style="display: flex; gap: 20px; align-items: center"><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a><a href="#" aria-label="Open menu">${icon.menu}</a></div>`}
+</header>`;
+const heroD = (current, img, kicker, title, text, pos = '50% 50%') => `<section style="position: relative; height: 900px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${img[0]}" alt="${img[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${pos}">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.72) 100%)"></div>
+${headerFor(current, 56, 180, true)}
+<div style="position: absolute; left: 56px; right: 56px; bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; gap: 10px; font-size: 14px"><span style="border: 1px solid rgba(255,255,255,0.7); padding: 6px 12px">${kicker}</span></div>
+<h1 style="font-weight: 300; font-size: 96px; line-height: 1; letter-spacing: -3.5px; max-width: 1100px">${title}</h1>
+<p style="font-size: 20px; line-height: 1.5; opacity: 0.9; max-width: 640px">${text}</p>
+</div>
+</section>`;
+const heroM = (current, img, kicker, title, text, pos = '50% 50%') => `<section style="position: relative; height: 700px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${img[0]}" alt="${img[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${pos}">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.75) 100%)"></div>
+${headerFor(current, 20, 128, false)}
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 12px"><span style="border: 1px solid rgba(255,255,255,0.7); padding: 5px 10px">${kicker}</span></div>
+<h1 style="font-weight: 300; font-size: 44px; line-height: 1.04; letter-spacing: -1.4px">${title}</h1>
+<p style="font-size: 16px; line-height: 1.5; opacity: 0.9">${text}</p>
+</div>
+</section>`;
+const footerD = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 120px 56px 48px; display: flex; flex-direction: column; gap: 120px">
+<div style="display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 48px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 28px">${logo(300, 'reversed')}<p style="color: #A9A9A4; font-size: 17px; line-height: 1.6; max-width: 360px">European design in Tirana since 1993.</p></div>
+${[['Shop', ['Outdoor Living', 'Brands']], ['Professionals', ['Architect access', 'Nexus platform']], ['Company', ['About My Home', 'Showroom', 'Contact', 'Careers']]].map(([h, items]) => `<div style="display: flex; flex-direction: column; gap: 14px"><h3 style="font-size: 14px; font-weight: 500; color: #8A8A86">${h}</h3>${items.map((i) => `<a href="#" style="color: #EDEDEA">${i}</a>`).join('')}</div>`).join('')}
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 28px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><div style="display: flex; gap: 28px"><a href="#">SQ / EN</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Privacy</a></div></div>
+</footer>`;
+const footerM = `<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 72px 20px 36px; display: flex; flex-direction: column; gap: 48px; font-size: 16px">
+${logo(220, 'reversed')}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">${['Outdoor Living', 'Nexus platform', 'Showroom', 'Architects', 'About us', 'Contact'].map((i) => `<a href="#">${i}</a>`).join('')}</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 20px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><a href="#">SQ / EN</a></div>
+</footer>`;
+const field = (label, w) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: ${C.muted}${w ? '; grid-column: 1 / -1' : ''}">${label}<span style="display: block; height: 52px; border: 1px solid ${C.line}; background: #FFFFFF"></span></label>`;
+const writePages = (name, title, desktop, mobile) => {
+  const [dh, mh] = process.argv.slice(2).map(Number);
+  fs.writeFileSync(path.join(canvasDir, name + '-Desktop.dc.html'), page(title + ' — Gallery, desktop', 1440, dh || 8000, desktop));
+  fs.writeFileSync(path.join(canvasDir, name + '-Mobile.dc.html'), page(title + ' — Gallery, mobile', 390, mh || 8000, mobile));
+  console.log('written', name, dh || 8000, mh || 8000);
+};
+
+// ---------------- Nexus page ----------------
+// Steps follow the Genius flowchart: access approved by My Home, project, technical review, item list for a quote.
+const STEPS = [
+  ['Request access', 'Studios and professionals apply once. Our team approves each account.'],
+  ['Build your project', 'Choose products, variants, finishes and quantities, room by room.'],
+  ['Send for review', 'Our technical team checks the project and suggests changes if needed.'],
+  ['Receive the item list', 'Get the final list of items, ready for a quote and an order.'],
+];
+const INSIDE = ['Catalogue with photos, sizes and finishes', 'Technical files, CAD and 3D models', 'Saved projects with variants and quantities', 'Project status and notifications', 'Item lists exported for quotes'];
+const AUDIENCE_N = [['Architects', 'Specify complete outdoor spaces with real products.'], ['Design studios', 'Share one project file with your whole team.'], ['Builders and developers', 'Plan quantities for many units at once.'], ['Hotels and restaurants', 'Prepare terraces and gardens with our team.']];
+const FAQ = [['Who can use Nexus?', 'Architects, studios, builders and hospitality teams, after a short approval by My Home.'], ['How much will it cost?', 'Pricing will be announced before the launch.'], ['When does it launch?', 'Nexus is in development. Sign up and we will tell you first.'], ['Which brands are included?', 'At launch, the six European makers of our Outdoor Living Center.']];
+
+const X = 56;
+const desktop = `
+${heroD('Nexus', pic('nexusHero'), 'Coming soon', 'Nexus, one place for every outdoor project.', 'Every product, finish and technical file from our European makers, for architects and studios.')}
+
+<section style="padding: 200px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<h2 style="${H2}">Made for the people who design spaces</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px">
+${AUDIENCE_N.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 22px; font-weight: 500">${t}</h3><p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${d}</p></div>`).join('')}
+</div>
+</section>
+
+<section style="background: ${C.alt}; padding: 160px ${X}px; display: flex; flex-direction: column; gap: 72px">
+<h2 style="${H2}">How it will work</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+${STEPS.map(([t, d], i) => `<li style="display: flex; flex-direction: column; gap: 16px"><span style="font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px">${i + 1}</span><h3 style="font-size: 22px; font-weight: 500; border-top: 1px solid ${C.ink}; padding-top: 20px">${t}</h3><p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${d}</p></li>`).join('')}
+</ol>
+</section>
+
+<section style="display: grid; grid-template-columns: 1fr 1fr">
+<div class="reveal" style="height: 820px; overflow: hidden; background: ${C.photo}"><img src="${pic('nexusSamples')[0]}" alt="${pic('nexusSamples')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 96px 80px; display: flex; flex-direction: column; justify-content: center; gap: 40px">
+<h2 style="${H2}">What will be inside</h2>
+<ul style="list-style: none; margin: 0; padding: 0">${INSIDE.map((t) => `<li style="border-top: 1px solid ${C.line}; padding: 20px 0; font-size: 20px; font-weight: 300">${t}</li>`).join('')}</ul>
+<p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">At launch: Renson, Pratic, Tribù, EMU, Gandia Blasco and in-lite.</p>
+</div>
+</section>
+
+<section style="background: ${C.ink}; color: #FFFFFF; padding: 160px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<div style="display: flex; flex-direction: column; gap: 24px"><h2 style="font-weight: 300; font-size: 64px; line-height: 1.04; letter-spacing: -2px">Request early access</h2><p style="font-size: 18px; line-height: 1.65; color: #C9C9C4; max-width: 460px">Leave your details and we will invite you when Nexus opens. No payment, no commitment.</p></div>
+<form style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px" onsubmit="return false">
+${['Full name', 'Studio or company', 'City', 'Email'].map((l) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A9A4">${l}<span style="display: block; height: 52px; border: 1px solid #4A4A47"></span></label>`).join('')}
+<div style="grid-column: 1 / -1; margin-top: 8px">${btn('Request access', true)}</div>
+</form>
+</section>
+
+<section style="padding: 200px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<h2 style="${H2}">Questions</h2>
+<div>${FAQ.map(([q, a]) => `<div style="border-top: 1px solid ${C.line}; padding: 28px 0; display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 22px; font-weight: 500">${q}</h3><p style="font-size: 17px; line-height: 1.6; color: ${C.muted}">${a}</p></div>`).join('')}</div>
+</section>
+
+${footerD}`;
+
+const M = 20;
+const mobile = `
+${heroM('Nexus', pic('nexusHero'), 'Coming soon', 'Nexus, one place for every outdoor project.', 'Every product, finish and technical file, for architects and studios.')}
+
+<section style="padding: 96px ${M}px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="${MH2}">Made for the people who design spaces</h2>
+${AUDIENCE_N.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 18px; font-weight: 500">${t}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${d}</p></div>`).join('')}
+</section>
+
+<section style="background: ${C.alt}; padding: 88px ${M}px; display: flex; flex-direction: column; gap: 36px">
+<h2 style="${MH2}">How it will work</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px">
+${STEPS.map(([t, d], i) => `<li style="display: grid; grid-template-columns: 48px 1fr; gap: 12px"><span style="font-weight: 300; font-size: 40px; line-height: 1">${i + 1}</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 18px; font-weight: 500">${t}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${d}</p></div></li>`).join('')}
+</ol>
+</section>
+
+<section>
+<div class="reveal" style="height: 420px; overflow: hidden; background: ${C.photo}"><img src="${pic('nexusSamples')[0]}" alt="${pic('nexusSamples')[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 64px ${M}px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="${MH2}">What will be inside</h2>
+<ul style="list-style: none; margin: 0; padding: 0">${INSIDE.map((t) => `<li style="border-top: 1px solid ${C.line}; padding: 14px 0; font-size: 16px">${t}</li>`).join('')}</ul>
+</div>
+</section>
+
+<section style="background: ${C.ink}; color: #FFFFFF; padding: 88px ${M}px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-weight: 300; font-size: 38px; line-height: 1.05; letter-spacing: -1.2px">Request early access</h2>
+<p style="font-size: 16px; line-height: 1.6; color: #C9C9C4">We will invite you when Nexus opens.</p>
+${['Full name', 'Studio or company', 'Email'].map((l) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A9A4">${l}<span style="display: block; height: 48px; border: 1px solid #4A4A47"></span></label>`).join('')}
+<div>${btn('Request access', true)}</div>
+</section>
+
+<section style="padding: 96px ${M}px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="${MH2}; margin-bottom: 16px">Questions</h2>
+${FAQ.map(([q, a]) => `<div style="border-top: 1px solid ${C.line}; padding: 20px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 18px; font-weight: 500">${q}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${a}</p></div>`).join('')}
+</section>
+
+${footerM}`;
+
+writePages('Nexus', 'Nexus', desktop, mobile);

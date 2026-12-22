@@ -1,0 +1,129 @@
+
+// ---------------- About us page ----------------
+// Text translated and condensed from myhome.al/index.php/rreth-nesh (Albanian), read on 2026-12-22.
+const ABOUT_HERO = ['https://nexusproject082-alt.github.io/myhome-identity/img/showroom-dining.jpg', 'Showroom with an oak dining table, black chairs and a linen pendant lamp'];
+const FIELDS = [
+  ['Furniture', 'Where we started in 1993: production and trade of furniture for homes, hotels and offices.'],
+  ['Outdoor Living', 'A new 1,500 m² showroom in Tirana for European pergolas, outdoor kitchens, furniture and lighting.'],
+  ['Construction', 'Residential, urban and tourism projects, prepared with well-known design studios.'],
+  ['Renewable energy', 'Solar and hydropower projects in development, with licensed studies and international partners.'],
+];
+const WHY = [
+  ['Always available', 'We are always ready to be a reliable partner for your work, and to make your goals easier to reach.'],
+  ['Qualified team', 'Our staff and partners bring the knowledge each field needs.'],
+  ['Experience', 'Three decades in different fields have taught us what the Albanian market needs.'],
+];
+const headerFor = (current, pad, w, desktopNav) => `<header class="site-header" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: ${desktopNav ? 96 : 64}px; padding: 0 ${pad}px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
+<a href="#" aria-label="My Home, home page" style="display: flex"><span class="logo-light" style="display: flex">${logo(w, 'reversed')}</span><span class="logo-dark" style="display: none">${logo(w)}</span></a>
+${desktopNav ? `<nav aria-label="Main" style="display: flex; gap: 40px; font-size: 15px; font-weight: 500; letter-spacing: 0.2px">${['Outdoor Living', 'Nexus', 'Showroom', 'About us', 'Contact'].map((t) => t === current ? `<a href="#" aria-current="page" style="border-bottom: 1px solid currentColor; padding-bottom: 4px">${t}</a>` : `<a href="#">${t}</a>`).join('')}</nav>
+<div style="display: flex; gap: 28px; align-items: center; font-size: 15px"><a href="#">EN</a><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a></div>` : `<div style="display: flex; gap: 20px; align-items: center"><a href="#" aria-label="Search">${icon.search}</a><a href="#" aria-label="Selection, 0 products">${icon.heart}</a><a href="#" aria-label="Open menu">${icon.menu}</a></div>`}
+</header>`;
+
+const X = 56;
+const desktop = `
+<section style="position: relative; height: 900px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${ABOUT_HERO[0]}" alt="${ABOUT_HERO[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.7) 100%)"></div>
+${headerFor('About us', X, 180, true)}
+<div style="position: absolute; left: ${X}px; right: ${X}px; bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+<p style="font-size: 15px; opacity: 0.85">About My Home</p>
+<h1 style="font-weight: 300; font-size: 96px; line-height: 1; letter-spacing: -3.5px; max-width: 1000px">In Tirana since 1993.</h1>
+</div>
+</section>
+
+<section style="padding: 200px ${X}px; display: grid; grid-template-columns: 1fr 1fr; gap: 96px">
+<h2 style="${H2}">Our story</h2>
+<div style="display: flex; flex-direction: column; gap: 28px; font-size: 20px; line-height: 1.65; color: ${C.muted}">
+<p style="font-weight: 300; font-size: 32px; line-height: 1.35; letter-spacing: -0.6px; color: ${C.ink}">My Home shpk was founded in Tirana in 1993 as a production and trading company.</p>
+<p>In our first years our motto was “Our strength is the price”. Since then we have grown with the fast pace of the Albanian market, and moved into new fields.</p>
+<p>Serious, strategic partners from across Europe have helped us widen and refine our work, from furniture to construction, energy and, now, outdoor living.</p>
+</div>
+</section>
+
+<section style="padding: 0 ${X}px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+${FIELDS.map(([t, d]) => `<div style="background: ${C.alt}; padding: 40px 32px 48px; display: flex; flex-direction: column; gap: 16px; min-height: 280px"><h3 style="font-weight: 300; font-size: 34px; letter-spacing: -1px; line-height: 1.05">${t}</h3><p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${d}</p></div>`).join('')}
+</section>
+
+<section style="margin-top: 200px; display: grid; grid-template-columns: 1fr 1fr">
+<div class="reveal" style="height: 760px; overflow: hidden; background: ${C.photo}"><img src="${AREAS[1].img[0]}" alt="${AREAS[1].img[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="background: ${C.ink}; color: #FFFFFF; padding: 96px 80px; display: flex; flex-direction: column; justify-content: center; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 20px"><p style="font-size: 15px; color: #A9A9A4">Our mission</p><p style="font-weight: 300; font-size: 34px; line-height: 1.3; letter-spacing: -0.6px">To use our decades of experience, and that of our partners across Europe, to take this cooperation to its highest level.</p></div>
+<div style="display: flex; flex-direction: column; gap: 20px"><p style="font-size: 15px; color: #A9A9A4">Our projects</p><p style="font-size: 18px; line-height: 1.65; color: #C9C9C4">With foundations, associations and international companies we have built serious cooperation in the Albanian furniture and construction sectors. Today our projects focus on construction and energy, combining local firms with international partners interested in our market.</p></div>
+</div>
+</section>
+
+<section style="padding: 200px ${X}px; display: flex; flex-direction: column; gap: 64px">
+<h2 style="${H2}; text-align: center">Why work with us</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px">
+${WHY.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 28px; display: flex; flex-direction: column; gap: 14px"><h3 style="font-weight: 300; font-size: 32px; letter-spacing: -0.8px">${t}</h3><p style="font-size: 17px; line-height: 1.65; color: ${C.muted}">${d}</p></div>`).join('')}
+</div>
+</section>
+
+<section style="background: ${C.alt}; padding: 160px ${X}px; display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center">
+<h2 style="${H2}">Let’s work together</h2>
+<p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 560px">Rruga e Kavajës, ish Kombinati “Misto Mame”, Tirana</p>
+<p style="font-size: 22px; line-height: 1.7">info@myhome.al<br>+355 68 20 77 400</p>
+<div style="display: flex; gap: 16px">${btn('Contact us')}${btn('Discover Outdoor Living')}</div>
+</section>
+
+<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 120px ${X}px 48px; display: flex; flex-direction: column; gap: 120px">
+<div style="display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 48px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 28px">${logo(300, 'reversed')}<p style="color: #A9A9A4; font-size: 17px; line-height: 1.6; max-width: 360px">European design in Tirana since 1993.</p></div>
+${[['Shop', ['Outdoor Living', 'Brands']], ['Professionals', ['Architect access', 'Nexus platform']], ['Company', ['About My Home', 'Showroom', 'Contact', 'Careers']]].map(([h, items]) => `<div style="display: flex; flex-direction: column; gap: 14px"><h3 style="font-size: 14px; font-weight: 500; color: #8A8A86">${h}</h3>${items.map((i) => `<a href="#" style="color: #EDEDEA">${i}</a>`).join('')}</div>`).join('')}
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 28px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><div style="display: flex; gap: 28px"><a href="#">SQ / EN</a><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Privacy</a></div></div>
+</footer>`;
+
+const M = 20;
+const mobile = `
+<section style="position: relative; height: 680px; overflow: hidden; background: #2A2723; color: #FFFFFF">
+<img class="hero-img" src="${ABOUT_HERO[0]}" alt="${ABOUT_HERO[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.7) 100%)"></div>
+${headerFor('About us', M, 128, false)}
+<div style="position: absolute; left: ${M}px; right: ${M}px; bottom: 40px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; opacity: 0.85">About My Home</p>
+<h1 style="font-weight: 300; font-size: 48px; line-height: 1.02; letter-spacing: -1.6px">In Tirana since 1993.</h1>
+</div>
+</section>
+
+<section style="padding: 96px ${M}px 72px; display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 1.65; color: ${C.muted}">
+<h2 style="${MH2}; color: ${C.ink}">Our story</h2>
+<p style="font-weight: 300; font-size: 24px; line-height: 1.35; color: ${C.ink}">My Home shpk was founded in Tirana in 1993 as a production and trading company.</p>
+<p>In our first years our motto was “Our strength is the price”. Since then we have grown with the Albanian market and moved into new fields.</p>
+<p>Partners from across Europe have helped us widen our work, from furniture to construction, energy and outdoor living.</p>
+</section>
+
+<section style="padding: 0 ${M}px; display: grid; grid-template-columns: 1fr; gap: 12px">
+${FIELDS.map(([t, d]) => `<div style="background: ${C.alt}; padding: 28px 22px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-weight: 300; font-size: 28px; letter-spacing: -0.8px">${t}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${d}</p></div>`).join('')}
+</section>
+
+<section style="margin-top: 112px">
+<div class="reveal" style="height: 420px; overflow: hidden; background: ${C.photo}"><img src="${AREAS[1].img[0]}" alt="${AREAS[1].img[1]}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="background: ${C.ink}; color: #FFFFFF; padding: 64px ${M}px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px"><p style="font-size: 13px; color: #A9A9A4">Our mission</p><p style="font-weight: 300; font-size: 24px; line-height: 1.35">To use our experience, and that of our partners across Europe, to take this cooperation to its highest level.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><p style="font-size: 13px; color: #A9A9A4">Our projects</p><p style="font-size: 16px; line-height: 1.6; color: #C9C9C4">Today our projects focus on construction and energy, combining local firms with international partners.</p></div>
+</div>
+</section>
+
+<section style="padding: 112px ${M}px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="${MH2}">Why work with us</h2>
+${WHY.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="font-weight: 300; font-size: 26px">${t}</h3><p style="font-size: 15px; line-height: 1.6; color: ${C.muted}">${d}</p></div>`).join('')}
+</section>
+
+<section style="background: ${C.alt}; padding: 96px ${M}px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="${MH2}">Let’s work together</h2>
+<p style="font-size: 15px; line-height: 1.6; color: ${C.muted}">Rruga e Kavajës, ish Kombinati “Misto Mame”, Tirana</p>
+<p style="font-size: 18px; line-height: 1.7">info@myhome.al<br>+355 68 20 77 400</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">${btn('Contact us')}</div>
+</section>
+
+<footer style="margin-top: auto; background: ${C.ink}; color: #EDEDEA; padding: 72px ${M}px 36px; display: flex; flex-direction: column; gap: 48px; font-size: 16px">
+${logo(220, 'reversed')}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">${['Outdoor Living', 'Nexus platform', 'Showroom', 'Architects', 'About us', 'Contact'].map((i) => `<a href="#">${i}</a>`).join('')}</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #333331; padding-top: 20px; font-size: 13px; color: #8A8A86"><span>© 2026 My Home shpk</span><a href="#">SQ / EN</a></div>
+</footer>`;
+
+const [dh, mh] = process.argv.slice(2).map(Number);
+fs.writeFileSync(path.join(canvasDir, 'About-Desktop.dc.html'), page('About us — Gallery, desktop', 1440, dh || 8000, desktop));
+fs.writeFileSync(path.join(canvasDir, 'About-Mobile.dc.html'), page('About us — Gallery, mobile', 390, mh || 8000, mobile));
+console.log('written', dh || 8000, mh || 8000);
