@@ -4,7 +4,7 @@
 // Logos are linked from each brand's own website; Pratic and Tribù are set as text until official files are supplied.
 const PARTNERS = [
   { n: 'Renson', cat: 'Pergolas', where: 'Belgium', logo: 'https://renson-co-prd-kentico-website-live-cdnep.azureedge.net/getmedia/91efe835-be92-4964-a7df-eca6376470d2/logo-renson-23.svg?ext=.svg', d: 'Louvred pergolas such as Camargue and Algarve, with motorised louvres that manage sun, air and rain.' },
-  { n: 'Pratic', cat: 'Pergolas', where: 'Italy, since 1960', mark: 'font-weight: 600; letter-spacing: 1px', d: 'Bioclimatic pergolas and awnings designed and made in Fagagna, Italy, with adjustable aluminium blades.' },
+  { n: 'Pratic', cat: 'Pergolas', where: 'Italy, since 1960', mark: 'font-weight: 700; letter-spacing: -0.5px; text-transform: lowercase', d: 'Bioclimatic pergolas and awnings designed and made in Fagagna, Italy, with adjustable aluminium blades.' },
   { n: 'Tribù', cat: 'Outdoor furniture', where: 'Belgium, since the 1960s', mark: 'font-weight: 500; letter-spacing: 6px; text-transform: uppercase', d: 'A Belgian family company designing timeless outdoor furniture, sold in more than 60 countries.' },
   { n: 'EMU', cat: 'Outdoor furniture', where: 'Italy, since 1951', logo: 'https://www.emu.it/wp-content/uploads/2026/12/logo-emu-dark-scaled.png', d: 'Metal outdoor furniture made in Marsciano, Umbria, from iconic chairs to complete terraces.' },
   { n: 'Gandia Blasco', cat: 'Outdoor furniture', where: 'Spain, since 1941', logo: 'https://www.gandiablasco.com/wp-content/themes/gandiablasco/assets/logotipo-marca-gandiablasco-gris-oscuro.svg', d: 'Mediterranean outdoor furniture, rugs and modular outdoor spaces from Ontinyent, Valencia.' },
@@ -46,13 +46,13 @@ ${headerBar(X, 180, true)}
 
 <section style="padding: 0 ${X}px; display: flex; flex-direction: column; gap: 64px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 64px"><h2 style="${H2}">Our partners</h2><p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 420px">Each brand was chosen for its category, without overlap, to build one complete outdoor offer.</p></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
 ${PARTNERS.map((p) => `<article style="border: 1px solid ${C.line}; display: flex; flex-direction: column">
-<div style="height: 200px; background: ${C.alt}; display: flex; align-items: center; justify-content: center">${partnerLogo(p, 44)}</div>
-<div style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<p style="font-size: 14px; color: ${C.muted}">${p.cat}, ${p.where}</p>
-<h3 style="font-weight: 300; font-size: 34px; letter-spacing: -1px; line-height: 1.05">${p.n}</h3>
-<p style="font-size: 16px; line-height: 1.6; color: ${C.muted}">${p.d}</p>
+<div style="height: 150px; padding: 0 20px; background: ${C.alt}; display: flex; align-items: center; justify-content: center">${partnerLogo(p, 30)}</div>
+<div style="padding: 24px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="font-size: 13px; line-height: 1.4; color: ${C.muted}">${p.cat}, ${p.where}</p>
+<h3 style="font-weight: 300; font-size: 24px; letter-spacing: -0.5px; line-height: 1.1">${p.n}</h3>
+<p style="font-size: 14px; line-height: 1.55; color: ${C.muted}">${p.d}</p>
 </div>
 </article>`).join('\n')}
 </div>
