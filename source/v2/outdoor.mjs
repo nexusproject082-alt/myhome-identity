@@ -168,6 +168,7 @@ ${desktopNav ? `<nav aria-label="Main" style="display: flex; gap: 40px; font-siz
 </header>`;
 const tag = (t) => `<span style="border: 1px solid rgba(255,255,255,0.7); padding: 6px 12px">${t}</span>`;
 
+const NEXUS_STEPS = [['Request access', 'Studios and professionals apply once. Our team approves each account.'], ['Build your project', 'Choose products, variants, finishes and quantities, room by room.'], ['Send for review', 'Our technical team checks the project and suggests changes if needed.'], ['Receive the item list', 'Get the final list of items, ready for a quote and an order.']];
 const X = 56;
 const desktop = `
 <section style="position: relative; height: 900px; overflow: hidden; background: #2A2723; color: #FFFFFF">
@@ -232,6 +233,12 @@ ${['Catalogue with photos, sizes and technical files', 'Projects with items, var
 ${['Full name', 'Studio or company', 'City', 'Email'].map((l) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A9A4">${l}<span style="display: block; height: 52px; border: 1px solid #4A4A47"></span></label>`).join('')}
 <div style="grid-column: 1 / -1; margin-top: 8px">${btn('Request access', true)}</div>
 </form>
+<div style="grid-column: 1 / -1; border-top: 1px solid #333331; padding-top: 64px; display: flex; flex-direction: column; gap: 40px">
+<h3 style="font-weight: 300; font-size: 36px; letter-spacing: -1px">How it will work</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+${NEXUS_STEPS.map(([t, d], i) => `<li style="display: flex; flex-direction: column; gap: 14px"><span style="font-weight: 300; font-size: 64px; line-height: 1; letter-spacing: -2px">${i + 1}</span><h4 style="margin: 0; font-size: 20px; font-weight: 500; border-top: 1px solid #4A4A47; padding-top: 18px">${t}</h4><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C9C4">${d}</p></li>`).join('')}
+</ol>
+</div>
 </section>
 
 <section style="padding: 200px ${X}px; display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center">
@@ -291,6 +298,10 @@ ${SERVICES.map(([t, d]) => `<div style="border-top: 1px solid ${C.ink}; padding-
 <p style="font-size: 14px; color: #A9A9A4">Coming soon</p>
 <h2 style="font-weight: 300; font-size: 38px; line-height: 1.05; letter-spacing: -1.2px">Nexus, our platform for outdoor projects</h2>
 <p style="font-size: 16px; line-height: 1.6; color: #C9C9C4">Every product, finish and technical file in one place, for architects and studios.</p>
+<h3 style="font-weight: 300; font-size: 26px; margin-top: 12px">How it will work</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px">
+${NEXUS_STEPS.map(([t, d], i) => `<li style="display: grid; grid-template-columns: 44px 1fr; gap: 12px"><span style="font-weight: 300; font-size: 36px; line-height: 1">${i + 1}</span><div style="display: flex; flex-direction: column; gap: 6px"><h4 style="margin: 0; font-size: 17px; font-weight: 500">${t}</h4><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C9C4">${d}</p></div></li>`).join('')}
+</ol>
 <h3 style="font-weight: 300; font-size: 26px; margin-top: 12px">Request early access</h3>
 ${['Full name', 'Studio or company', 'Email'].map((l) => `<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A9A4">${l}<span style="display: block; height: 48px; border: 1px solid #4A4A47"></span></label>`).join('')}
 <div>${btn('Request access', true)}</div>
