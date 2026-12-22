@@ -44,7 +44,7 @@ ${headerBar(X, 180, true)}
 </section>
 
 <section style="padding: 0 ${X}px; display: flex; flex-direction: column; gap: 64px">
-<div style="display: flex; justify-content: space-between; align-items: end; gap: 64px"><h2 style="${H2}">The makers we represent</h2><p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 420px">Each brand was chosen for its category, without overlap, to build one complete outdoor offer.</p></div>
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 64px"><h2 style="${H2}">Our partners</h2><p style="font-size: 18px; line-height: 1.6; color: ${C.muted}; max-width: 420px">Each brand was chosen for its category, without overlap, to build one complete outdoor offer.</p></div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
 ${PARTNERS.map((p) => `<article style="border: 1px solid ${C.line}; display: flex; flex-direction: column">
 <div style="height: 200px; background: ${C.alt}; display: flex; align-items: center; justify-content: center">${partnerLogo(p, 44)}</div>
@@ -119,7 +119,7 @@ ${headerBar(M, 128, false)}
 </section>
 
 <section style="padding: 0 ${M}px; display: flex; flex-direction: column; gap: 24px">
-<h2 style="${MH2}">The makers we represent</h2>
+<h2 style="${MH2}">Our partners</h2>
 ${PARTNERS.map((p) => `<article style="border: 1px solid ${C.line}">
 <div style="height: 140px; background: ${C.alt}; display: flex; align-items: center; justify-content: center">${partnerLogo(p, 34)}</div>
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; color: ${C.muted}">${p.cat}, ${p.where}</p><h3 style="font-weight: 300; font-size: 28px; letter-spacing: -0.8px">${p.n}</h3><p style="font-size: 15px; line-height: 1.55; color: ${C.muted}">${p.d}</p></div>
