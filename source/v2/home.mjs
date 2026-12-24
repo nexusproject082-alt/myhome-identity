@@ -101,7 +101,9 @@ const areaList = (a, fs) => `<ul style="list-style: none; margin: 0; padding: 0;
 
 // Premium system shared by every section: thin large headings, outlined buttons, photo tiles with text on the image.
 const H2 = 'font-weight: 300; font-size: 64px; line-height: 1.05; letter-spacing: -2.2px';
-const btn = (t, light = false) => `<a href="#" class="btn" style="display: inline-block; border: 1px solid ${light ? '#FFFFFF' : C.ink}; color: ${light ? '#FFFFFF' : C.ink}; padding: 16px 30px; font-size: 15px; font-weight: 500; white-space: nowrap">${t}</a>`;
+// Google Maps listing of the My Home showroom (same place as the map on myhome.al).
+const BTN_LINK = { 'Get directions': 'href="https://www.google.com/maps/dir/?api=1&amp;destination=My+Home%2C+Rruga+e+Kavaj%C3%ABs%2C+Tirana&amp;destination_place_id=ChIJwyykC1wxUBMRY3CozQ5wRBg" target="_blank" rel="noopener"' };
+const btn = (t, light = false) => `<a ${BTN_LINK[t] || 'href="#"'} class="btn" style="display: inline-block; border: 1px solid ${light ? '#FFFFFF' : C.ink}; color: ${light ? '#FFFFFF' : C.ink}; padding: 16px 30px; font-size: 15px; font-weight: 500; white-space: nowrap">${t}</a>`;
 const tile = (t, d, style, key, img) => {
   const im = img || IMG[key];
   return `<a href="#" class="zoom reveal" style="position: relative; display: block; overflow: hidden; background: ${C.photo}; color: #FFFFFF; ${style}">
@@ -180,6 +182,7 @@ ${infoTile(AREAS[2], 'Solar and hydropower projects in development across Albani
 <dt style="color: ${C.muted}">Phone</dt><dd style="margin: 0">+355 68 20 77 400</dd>
 </dl>
 <div style="display: flex; gap: 16px">${btn('Book a visit')}${btn('Get directions')}</div>
+<iframe src="https://www.google.com/maps?cid=1748645764208816227&amp;hl=en&amp;z=16&amp;output=embed" title="Map showing My Home in Tirana" loading="lazy" allowfullscreen style="display: block; width: 100%; height: 260px; border: 0; background: #F3F3F1"></iframe>
 </div>
 </section>
 

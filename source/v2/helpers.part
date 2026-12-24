@@ -1,7 +1,9 @@
 
 // Premium system shared by every section: thin large headings, outlined buttons, photo tiles with text on the image.
 const H2 = 'font-weight: 300; font-size: 64px; line-height: 1.05; letter-spacing: -2.2px';
-const btn = (t, light = false) => `<a href="#" class="btn" style="display: inline-block; border: 1px solid ${light ? '#FFFFFF' : C.ink}; color: ${light ? '#FFFFFF' : C.ink}; padding: 16px 30px; font-size: 15px; font-weight: 500; white-space: nowrap">${t}</a>`;
+// Google Maps listing of the My Home showroom (same place as the map on myhome.al).
+const BTN_LINK = { 'Get directions': 'href="https://www.google.com/maps/dir/?api=1&amp;destination=My+Home%2C+Rruga+e+Kavaj%C3%ABs%2C+Tirana&amp;destination_place_id=ChIJwyykC1wxUBMRY3CozQ5wRBg" target="_blank" rel="noopener"' };
+const btn = (t, light = false) => `<a ${BTN_LINK[t] || 'href="#"'} class="btn" style="display: inline-block; border: 1px solid ${light ? '#FFFFFF' : C.ink}; color: ${light ? '#FFFFFF' : C.ink}; padding: 16px 30px; font-size: 15px; font-weight: 500; white-space: nowrap">${t}</a>`;
 const tile = (t, d, style, key, img) => {
   const im = img || IMG[key];
   return `<a href="#" class="zoom reveal" style="position: relative; display: block; overflow: hidden; background: ${C.photo}; color: #FFFFFF; ${style}">

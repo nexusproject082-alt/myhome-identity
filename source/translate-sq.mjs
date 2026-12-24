@@ -36,6 +36,7 @@ for (const p of PAGES) for (const s of ['Desktop', 'Mobile']) {
       .replace(/>([^<>]+)</g, (m, t) => '>' + translateText(t) + '<');
   }).join('');
   sq = sq.replace('<html lang="en">', '<html lang="sq">')
+    .replace(/(google\.com\/maps\?cid=\d+&amp;hl=)en/g, '$1sq') // Google Maps embed language
     .replace(/<a href="sq\/[^"]*" lang="sq">SQ<\/a>/g, `<a href="../${file}" lang="en">EN</a>`)
     .replace(/<a href="sq\/[^"]*" lang="sq">SQ \/ EN<\/a>/g, `<a href="../${file}" lang="en">SQ / EN</a>`)
     .replace(/href="\.\.\/(?!(Home|Outdoor|About|Nexus|Showroom|Contact)-)/g, 'href="../../')
