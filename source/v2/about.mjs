@@ -30,7 +30,7 @@ const LABEL_KEY = {
   'Outdoor Living showroom: pergola and outdoor kitchen': 'feature',
   'Outdoor Living showroom': 'feature',
 };
-const HERO = ['https://nexusproject082-alt.github.io/myhome-identity/img/hero-living-room.jpg', 'Cognac leather sofa in a dark oak living room with a view of green hills'];
+const HERO = ['https://nexusproject082-alt.github.io/myhome-identity/img/hero-outdoor-sofa.jpg', 'Woman resting on a curved modular outdoor sofa in a rocky river canyon'];
 let projectIdx = 0;
 const photo = (style, label) => {
   let img = label === 'Project photo' ? IMG.project[projectIdx++ % 2] : IMG[LABEL_KEY[label] || label];

@@ -30,7 +30,7 @@ const LABEL_KEY = {
   'Outdoor Living showroom: pergola and outdoor kitchen': 'feature',
   'Outdoor Living showroom': 'feature',
 };
-const HERO = ['https://nexusproject082-alt.github.io/myhome-identity/img/hero-living-room.jpg', 'Cognac leather sofa in a dark oak living room with a view of green hills'];
+const HERO = ['https://nexusproject082-alt.github.io/myhome-identity/img/hero-outdoor-sofa.jpg', 'Woman resting on a curved modular outdoor sofa in a rocky river canyon'];
 let projectIdx = 0;
 const photo = (style, label) => {
   let img = label === 'Project photo' ? IMG.project[projectIdx++ % 2] : IMG[LABEL_KEY[label] || label];
@@ -99,7 +99,7 @@ const areaList = (a, fs) => `<ul style="list-style: none; margin: 0; padding: 0;
 const X = 56;
 const desktop = `
 <section style="position: relative; height: 900px; overflow: hidden; background: #2A2723">
-<img class="hero-img" src="${HERO[0]}" alt="${HERO[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%">
+<img class="hero-img" src="${HERO[0]}" alt="${HERO[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)"></div>
 <header class="site-header" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 96px; padding: 0 ${X}px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
 <a href="#" aria-label="My Home, home page" style="display: flex"><span class="logo-light" style="display: flex">${logo(180, 'reversed')}</span><span class="logo-dark" style="display: none">${logo(180)}</span></a>
@@ -108,7 +108,7 @@ const desktop = `
 </header>
 <div style="position: absolute; left: ${X}px; right: ${X}px; bottom: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 64px; color: #FFFFFF">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<p style="font-size: 15px; letter-spacing: 0.3px; opacity: 0.85">Living room, [Brand name]</p>
+<p style="font-size: 15px; letter-spacing: 0.3px; opacity: 0.85">Outdoor furniture, [Brand name]</p>
 <h1 style="font-weight: 300; font-size: 84px; line-height: 1.02; letter-spacing: -3px; max-width: 900px">European design, chosen in Tirana.</h1>
 </div>
 </div>
