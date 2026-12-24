@@ -145,7 +145,7 @@ const X = 56;
 const desktop = `
 <section style="position: relative; height: 900px; overflow: hidden; background: #2A2723">
 <img class="hero-img" src="${HERO[0]}" alt="${HERO[1]}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%">
-<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0.75) 100%)"></div>
 <header class="site-header" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 96px; padding: 0 ${X}px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF">
 <a href="#" aria-label="My Home, home page" style="display: flex"><span class="logo-light" style="display: flex">${logo(180, 'reversed')}</span><span class="logo-dark" style="display: none">${logo(180)}</span></a>
 <nav aria-label="Main" style="display: flex; gap: 40px; font-size: 15px; font-weight: 500; letter-spacing: 0.2px"><a href="#">Outdoor Living &amp; Nexus</a><a href="#">Showroom</a><a href="#">About us</a><a href="#">Contact</a></nav>
