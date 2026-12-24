@@ -82,6 +82,10 @@ for (const file of canvas.order) {
     body = body.replace(/<a href="#" data-to="(\w+)"/g, (m, to) => to === 'Nexus' ? `<a href="Outdoor-${size}.html#nexus"` : `<a href="${to}-${size}.html"`);
     body = body.replace(/<a href="#"([^>]*)>(Contact|Contact us)<\/a>/g, `<a href="Contact-${size}.html"$1>$2</a>`);
     body = body.replace(/<a href="#" aria-label="My Home, home page"/g, `<a href="Home-${size}.html" aria-label="My Home, home page"`);
+    // Button to the Nexus demo (nexus/, built from the private nexus repository).
+    const nexus = (label, style) => `<a href="../nexus/login/?lang=en" class="nexus-link" style="border: 1px solid currentColor; font-weight: 500; white-space: nowrap; ${style}">${label}</a>`;
+    if (size === 'Desktop') body = body.replace('</nav>', `${nexus('Enter Nexus', 'padding: 10px 18px; margin: -11px 0')}</nav>`);
+    else body = body.replace('<a href="#" aria-label="Search">', (m) => nexus('Nexus', 'font-size: 14px; padding: 9px 12px') + m);
   }
   const name = file.replace('.dc.html', '');
   const title = canvas.boards[file].title;

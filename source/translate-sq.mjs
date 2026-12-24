@@ -41,6 +41,7 @@ for (const p of PAGES) for (const s of ['Desktop', 'Mobile']) {
     .replace(/<a href="sq\/[^"]*" lang="sq">SQ \/ EN<\/a>/g, `<a href="../${file}" lang="en">SQ / EN</a>`)
     .replace(/href="\.\.\/(?!(Home|Outdoor|About|Nexus|Showroom|Contact)-)/g, 'href="../../')
     .replace(/src="(?!https?:|data:|\/)/g, 'src="../');
+  sq = sq.replace('nexus/login/?lang=en', 'nexus/login/?lang=sq');
   fs.writeFileSync(path.join(dir, 'sq', file), sq);
 }
 if (missing.size) console.log('Not translated:\n' + [...missing].join('\n'));
